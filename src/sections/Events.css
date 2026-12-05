@@ -104,6 +104,8 @@
   gap: 1.4svh;
   padding: 2svh 16px;
   text-align: center;
+  /* long ceremony names are sized to the panel they sit in */
+  container-type: inline-size;
 }
 
 /* a thin painted divider between scenes */
@@ -118,8 +120,13 @@
   background: radial-gradient(circle, #B3121B 0 2px, transparent 2.5px) 50% 0 / 100% 12px repeat-y;
 }
 
+/* sized by height so it can give way: on a short screen the picture shrinks
+   and the name, day and time always stay on the cloth */
 .ev-pic {
-  width: min(88%, 52svh);
+  height: min(66cqi, 39svh);
+  width: auto;
+  min-height: 0;
+  flex: 0 1 auto;
   aspect-ratio: 4 / 3;
   transition: scale 0.6s var(--ease);
   scale: 0.94;
@@ -145,6 +152,12 @@
   text-wrap: balance;
   color: var(--sindoor);
   text-shadow: 0 1px 0 rgba(255, 236, 190, 0.9);
+}
+
+/* a long name (ছেলের আইবুড়ো ভাত) stays on one line, sized to its panel */
+.ev-name.is-long {
+  white-space: nowrap;
+  font-size: min(clamp(30px, 8vw, 64px), 9.6cqi);
 }
 
 .ev-day {
@@ -289,7 +302,7 @@
     opacity: 1;
   }
   .ev-pic {
-    width: min(76%, 35svh * 1.33);
+    height: min(57cqi, 35svh);
   }
 }
 

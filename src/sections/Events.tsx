@@ -122,7 +122,7 @@ export function Events() {
                     <Img srcs={[`${e.image}-soft`, e.image]} alt={e.name} className="ev-img" />
                   </figure>
                   <div className="ev-meta">
-                    <h3 className="ev-name">{e.name}</h3>
+                    <h3 className={`ev-name ${e.name.length > 9 ? 'is-long' : ''}`}>{e.name}</h3>
                     <p className="ev-day">{e.day}</p>
                     <p className="ev-time">{e.time}</p>
                   </div>

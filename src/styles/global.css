@@ -1,11 +1,24 @@
-@import '@fontsource/galada/bengali.css';
-@import '@fontsource/galada/latin.css';
-@import '@fontsource/tiro-bangla/bengali.css';
-@import '@fontsource/tiro-bangla/latin.css';
+@import '@fontsource/noto-serif-bengali/bengali-400.css';
+@import '@fontsource/noto-serif-bengali/bengali-500.css';
+@import '@fontsource/noto-serif-bengali/bengali-600.css';
+@import '@fontsource/noto-serif-bengali/bengali-700.css';
 @import '@fontsource/cormorant-garamond/latin-500.css';
 @import '@fontsource/cormorant-garamond/latin-600.css';
-@import '@fontsource/pinyon-script/latin.css';
+@import '@fontsource/great-vibes/latin.css';
 @import './tokens.css';
+
+/*
+ * Headings: Noto Serif Bengali Bold, the formal printed-card face. It is
+ * registered under its own name for every weight, so a title rule that asks
+ * for 400 still gets the bold cut, never a thin or faked one.
+ */
+@font-face {
+  font-family: 'Card Title Bangla';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2') format('woff2');
+}
 
 *,
 *::before,

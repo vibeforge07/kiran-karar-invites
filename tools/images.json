@@ -228,6 +228,36 @@
     ]
   },
   {
+    "name": "event-aiburokone",
+    "src": "event-aiburobhat",
+    "key": null,
+    "extract": [
+      36,
+      110,
+      680,
+      510
+    ],
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-aiburobor",
+    "src": "event-aiburobhat",
+    "key": null,
+    "extract": [
+      736,
+      110,
+      680,
+      510
+    ],
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
     "name": "event-mehendi",
     "key": null,
     "size": [
@@ -253,6 +283,30 @@
   },
   {
     "name": "event-bouvat",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-bouboron",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-jalsa",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-boubhat",
     "key": null,
     "size": [
       1440,

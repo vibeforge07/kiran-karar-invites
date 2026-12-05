@@ -15,9 +15,9 @@
   --line: rgba(110, 15, 20, 0.16);
 
   /* Fonts */
-  --font-title: 'Galada', 'Tiro Bangla', serif;
-  --font-bangla: 'Tiro Bangla', serif;
-  --font-en-script: 'Pinyon Script', cursive;
+  --font-title: 'Card Title Bangla', 'Cormorant Garamond', serif;
+  --font-bangla: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+  --font-en-script: 'Great Vibes', cursive;
   --font-en-body: 'Cormorant Garamond', Georgia, serif;
 
   /* Sizes */

@@ -58,11 +58,11 @@ const bgSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}
 
     <rect x="-110" y="348" width="220" height="1" fill="url(#goldLine)"/>
 
-    <text x="0" y="402" font-family="Georgia, Times New Roman, serif" font-size="26" font-weight="600" fill="#FFF1D6">Thursday, 28 January 2027</text>
-    <text x="0" y="438" font-family="Nirmala UI, Segoe UI, sans-serif" font-size="22" fill="#F2D58F">২৮শে জানুয়ারি ২০২৭  •  7:00 PM onwards</text>
+    <text x="0" y="402" font-family="Georgia, Times New Roman, serif" font-size="26" font-weight="600" fill="#FFF1D6">Sunday, 31 January 2027</text>
+    <text x="0" y="438" font-family="Nirmala UI, Segoe UI, sans-serif" font-size="22" fill="#F2D58F">৩১শে জানুয়ারি ২০২৭  •  7:00 PM onwards</text>
 
-    <text x="0" y="496" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="600" fill="#FFF8E7">“Alo Tourism” - KMDA Park</text>
-    <text x="0" y="528" font-family="Georgia, Times New Roman, serif" font-size="21" fill="#E9C982">Chandannagar, Hooghly</text>
+    <text x="0" y="496" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="600" fill="#FFF8E7">“Gopinath Bari” - Sobhabazar Rajbari</text>
+    <text x="0" y="528" font-family="Georgia, Times New Roman, serif" font-size="21" fill="#E9C982">Kolkata</text>
 
     <text x="0" y="576" font-family="Georgia, Times New Roman, serif" font-size="16" font-style="italic" fill="#D9B970">Mrs. Manotrisha Karar &amp; Karar Family</text>
   </g>

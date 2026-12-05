@@ -101,6 +101,12 @@
   font-size: clamp(22px, 5.4vw, 28px);
 }
 
+.sc-item .sc-map {
+  margin-top: 16px;
+  padding: 9px 22px;
+  font-size: 16px;
+}
+
 .sc-venue span {
   display: block;
   font-family: var(--font-bangla);

@@ -58,8 +58,8 @@ export function LangGate({ open, onPick }: { open: boolean; onPick: () => void }
           aria-modal="true"
           aria-label="Choose language / ভাষা বেছে নিন"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04 }}
-          transition={{ duration: 0.8, ease: EASE }}
+          // the words lift away first; the paper then melts into the cover's own paper
+          exit={{ opacity: 0, transition: { duration: 0.75, ease: EASE, delay: 0.3 } }}
         >
           <motion.div
             className="lg-ring"
@@ -71,8 +71,12 @@ export function LangGate({ open, onPick }: { open: boolean; onPick: () => void }
               scale: { duration: 1.4, ease: EASE },
               rotate: { duration: 140, ease: 'linear', repeat: Infinity },
             }}
+            exit={{ opacity: 0, scale: 1.18, transition: { duration: 0.9, ease: EASE } }}
           />
-          <div className="lg-inner">
+          <motion.div
+            className="lg-inner"
+            exit={{ opacity: 0, y: -22, filter: 'blur(6px)', transition: { duration: 0.5, ease: EASE } }}
+          >
             <motion.p
               className="lg-blessing"
               initial={{ opacity: 0, y: -8 }}
@@ -121,7 +125,7 @@ export function LangGate({ open, onPick }: { open: boolean; onPick: () => void }
                 English
               </button>
             </motion.div>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

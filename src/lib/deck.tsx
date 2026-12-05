@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { animate, motionValue, type AnimationPlaybackControls, type MotionValue } from 'motion/react';
-import { shower } from '../components/Petals';
+import { rain, shower } from '../components/Petals';
 import { invite } from '../content/invite';
 
 /** অনুষ্ঠান: title on arrival, a tap unrolls the pata, then one tap per ceremony (Events.tsx SLIDE window). */
@@ -38,9 +38,10 @@ export interface SectionPlan {
 }
 
 export const PLAN: SectionPlan[] = [
-  { id: 'top', stops: [0, 0.62], durations: [2.4] },
-  { id: 'groom', stops: [0, 0.84], durations: [3.1] },
+  // the cover plays by itself after the language pick: drop-in, then the sindoor fills the screen
+  { id: 'top', stops: [0.62], durations: [] },
   { id: 'bride', stops: [0, 0.86], durations: [3.3] },
+  { id: 'groom', stops: [0, 0.84], durations: [3.1] },
   { id: 'story', stops: [0, 0.51, 0.67, 0.84], durations: [2.6, 1.3, 1.3] },
   { id: 'families', stops: [0.2, 0.5, 0.7, 1], durations: [2.6, 1.1, 1.4], intro: 1.7 },
   eventsPlan(invite.bn.events.items.length),
@@ -50,6 +51,9 @@ export const PLAN: SectionPlan[] = [
 ];
 
 const SLIDE = 0.85;
+/** after the pick: the cover's own drop-in (Opening.tsx), then the sindoor fills the screen */
+const COVER_DROP = 2.3;
+const COVER_FILL = 2.2;
 
 /** A tall screen (the letter, the dates) still to be read below: how many pixels. */
 export function leftBelow(id: string): number {
@@ -117,6 +121,8 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   live.current = state;
   const running = useRef<AnimationPlaybackControls | null>(null);
   const timer = useRef(0);
+  /** the cover's fill, waiting for its drop-in to finish */
+  const coverFill = useRef<(() => void) | null>(null);
 
   const set = (s: Partial<DeckState>) => {
     live.current = { ...live.current, ...s };
@@ -176,6 +182,12 @@ export function DeckProvider({ children }: { children: ReactNode }) {
       const s = live.current;
       if (!s.started) return;
       const plan = PLAN[s.index];
+      if (s.busy && coverFill.current) {
+        // a tap during the cover's drop-in starts the fill at once
+        coverFill.current();
+        if (at) shower(at.x, at.y, 12, 0.8);
+        return;
+      }
       if (s.busy) {
         // hurry the step that is playing; never skip it
         if (running.current) running.current.speed = 4;
@@ -227,19 +239,36 @@ export function DeckProvider({ children }: { children: ReactNode }) {
     [play],
   );
 
-  // the guest picked a language: the card starts
+  // the guest picked a language: the cover drops in, then the red fills the
+  // screen by itself with a rain of flowers; the next tap turns the page
   useEffect(() => {
-    const go = () => set({ started: true, busy: true });
+    let wait = 0;
+    const go = () => {
+      set({ started: true, busy: true });
+      const mv = progress('top');
+      mv.set(0);
+      let rained = false;
+      const off = mv.on('change', (v) => {
+        if (!rained && v > 0.4) {
+          rained = true;
+          rain(54);
+          off();
+        }
+      });
+      const fill = () => {
+        window.clearTimeout(wait);
+        coverFill.current = null;
+        play('top', PLAN[0].stops[0], COVER_FILL);
+      };
+      coverFill.current = fill;
+      wait = window.setTimeout(fill, COVER_DROP * 1000);
+    };
     window.addEventListener('gaatchhora:start', go);
-    return () => window.removeEventListener('gaatchhora:start', go);
-  }, []);
-
-  // the cover drops itself in after the pick; taps wait for it
-  useEffect(() => {
-    if (!state.started || state.index !== 0 || state.step !== 0 || !state.busy) return;
-    const t = window.setTimeout(() => set({ busy: false }), 1800);
-    return () => window.clearTimeout(t);
-  }, [state.started, state.index, state.step, state.busy]);
+    return () => {
+      window.removeEventListener('gaatchhora:start', go);
+      window.clearTimeout(wait);
+    };
+  }, [play, progress]);
 
   // any tap on the card moves it on; arrows and keys on a computer too
   useEffect(() => {

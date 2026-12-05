@@ -54,11 +54,11 @@ export function App() {
             <Page id="top">
               <Opening key={started ? 'go' : 'wait'} />
             </Page>
-            <Page id="groom">
-              <Groom />
-            </Page>
             <Page id="bride">
               <Bride />
+            </Page>
+            <Page id="groom">
+              <Groom />
             </Page>
             <Page id="story">
               <Story />

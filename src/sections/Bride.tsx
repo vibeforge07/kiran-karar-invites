@@ -51,8 +51,8 @@ const easeInOut = (v: number) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v 
 /** Where her face is in each painting (fractions of the picture), for the camera and the butterfly. */
 const FACE: Record<string, [number, number]> = {
   'bride-bg': [0.4, 0.47],
-  'kone-hero': [0.54, 0.28],
-  'kone-hero-desk': [0.55, 0.28],
+  'kone-hero': [0.4, 0.22],
+  'kone-hero-desk': [0.48, 0.28],
 };
 
 /**

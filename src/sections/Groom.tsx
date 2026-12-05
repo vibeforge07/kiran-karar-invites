@@ -13,8 +13,8 @@ const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
 
 const FACE: Record<string, [number, number]> = {
   'groom-bg': [0.55, 0.2],
-  'bor-hero': [0.48, 0.28],
-  'bor-hero-desk': [0.51, 0.3],
+  'bor-hero': [0.44, 0.24],
+  'bor-hero-desk': [0.45, 0.23],
 };
 
 // strand lengths (share of the stage height), repeated across the curtain

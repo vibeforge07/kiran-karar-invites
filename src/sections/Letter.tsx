@@ -47,10 +47,12 @@ export function Letter() {
                 <strong key={s}>{s}</strong>
               ))}
             </motion.div>
-            <motion.div className="lt-request" {...line(0.85)}>
-              <span>{t.requestLabel}</span>
-              <strong>{t.requestFrom}</strong>
-            </motion.div>
+            {t.requestFrom ? (
+              <motion.div className="lt-request" {...line(0.85)}>
+                <span>{t.requestLabel}</span>
+                <strong>{t.requestFrom}</strong>
+              </motion.div>
+            ) : null}
           </article>
 
           <motion.div

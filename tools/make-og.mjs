@@ -52,7 +52,7 @@ const bgSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}
     <rect x="-150" y="202" width="300" height="1.5" fill="url(#goldLine)"/>
     <polygon points="0,196 7,203 0,210 -7,203" fill="#F6DE9C"/>
 
-    <text x="0" y="274" font-family="Georgia, Times New Roman, serif" font-size="56" font-style="italic" font-weight="700" fill="#FFF8E7">Aditya &amp; Bimurta</text>
+    <text x="0" y="274" font-family="Georgia, Times New Roman, serif" font-size="56" font-style="italic" font-weight="700" fill="#FFF8E7">Kiran &amp; Sankalita</text>
 
     <text x="0" y="324" font-family="Georgia, Times New Roman, serif" font-size="19" font-weight="600" letter-spacing="5" fill="#E9C982">WEDDING RECEPTION</text>
 
@@ -64,7 +64,7 @@ const bgSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}
     <text x="0" y="496" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="600" fill="#FFF8E7">“Alo Tourism” - KMDA Park</text>
     <text x="0" y="528" font-family="Georgia, Times New Roman, serif" font-size="21" fill="#E9C982">Chandannagar, Hooghly</text>
 
-    <text x="0" y="576" font-family="Georgia, Times New Roman, serif" font-size="16" font-style="italic" fill="#D9B970">Sri Tapan Kumar Pal &amp; Smt. Anita Pal</text>
+    <text x="0" y="576" font-family="Georgia, Times New Roman, serif" font-size="16" font-style="italic" fill="#D9B970">Mrs. Manotrisha Karar &amp; Karar Family</text>
   </g>
 </svg>`;
 

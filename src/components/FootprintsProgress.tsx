@@ -1,4 +1,6 @@
-import { motion, useScroll, useSpring, useTransform, MotionValue } from 'motion/react';
+import { useEffect } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, MotionValue } from 'motion/react';
+import { PLAN, useDeck } from '../lib/deck';
 import './FootprintsProgress.css';
 
 interface StepItem {
@@ -62,8 +64,15 @@ function StepNode({ step, progress }: { step: StepItem; progress: MotionValue<nu
 }
 
 export function FootprintsProgress() {
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 300, damping: 30 });
+  // how far through the card the guest is: screens done plus steps of this one
+  const deck = useDeck();
+  const done = useMotionValue(0);
+  useEffect(() => {
+    const steps = Math.max(1, PLAN[deck.index].stops.length - 1);
+    const part = PLAN[deck.index].stops.length > 1 ? deck.step / steps : 1;
+    done.set(deck.started ? (deck.index + part) / PLAN.length : 0);
+  }, [deck.index, deck.step, deck.started, done]);
+  const smoothProgress = useSpring(done, { stiffness: 120, damping: 24 });
 
   return (
     <aside className="footprints-progress-rail" aria-hidden="true">

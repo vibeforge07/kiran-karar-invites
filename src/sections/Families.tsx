@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useAnimationControls, useTransform, type MotionValue } from 'motion/react';
-import { useLenis } from 'lenis/react';
-import { glide } from '../lib/glide';
 import { invite, type FamilyRow } from '../content/invite';
 import { Img, useIsDesktop } from '../components/Img';
 import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '../components/Scene';
@@ -14,8 +12,15 @@ import './Families.css';
 type Side = 'bride' | 'groom';
 type Pt = { x: number; y: number };
 
-const THREAD: [number, number] = [0.46, 0.6];
-const TIE: [number, number] = [0.58, 0.66];
+/*
+ * The tap story (stops in lib/deck.tsx):
+ *   arriving   0 → 0.2   দুই বাড়ি, the toran and the lights
+ *   tap        → 0.5     both families walk in, alpana, ghot, the thread ties the houses
+ *   tap        → 0.7     the groom's family (পাত্র)
+ *   tap        → 1       the bride's family (পাত্রী)
+ */
+const THREAD: [number, number] = [0.42, 0.48];
+const TIE: [number, number] = [0.46, 0.5];
 const STEPS = 4;
 
 /** Centre of an element inside `root`, from layout offsets (transforms ignored). */
@@ -52,16 +57,16 @@ function Family({
   const hop = useAnimationControls();
   // Groom's side invites first on the left; Bride's side joins from the right.
   const dir = side === 'groom' ? -1 : 1;
-  // both are standing before the first names appear (0.3), so a paused screen never shows one half-way in
-  const [a, b] = side === 'groom' ? [0.05, 0.27] : [0.09, 0.3];
+  // both walk in on the second tap and stand still before it ends
+  const [a, b] = side === 'groom' ? [0.22, 0.4] : [0.25, 0.42];
   const walk = useWindow(p, a, b);
   const x = useTransform(walk, [0, 1], [`${dir * 64}vw`, '0vw']);
   const opacity = useTransform(walk, [0, 0.12], [0, 1]);
   const bob = useTransform(walk, (v) => -Math.abs(Math.sin(v * Math.PI * STEPS)) * 18 * (1 - v));
   const tilt = useTransform(walk, (v) => Math.sin(v * Math.PI * STEPS) * 4 * (1 - v));
 
-  // the alpana under their feet, then turning slowly with the scroll
-  const paint = useWindow(p, b - 0.06, b + 0.08);
+  // the alpana under their feet, then turning slowly as the scene plays
+  const paint = useWindow(p, b - 0.06, b + 0.06);
   const ringScale = useTransform(paint, [0, 1], [0.35, 1]);
   const ringO = useTransform(paint, [0, 0.4], [0, 1]);
   const ringRotate = useTransform([paint, p], ([r, q]: number[]) => (1 - r) * -150 + q * 70 * -dir);
@@ -140,9 +145,8 @@ export function Families() {
   const world = useRef<HTMLDivElement>(null);
   const knotRef = useRef<HTMLSpanElement>(null);
   const ghatRef = useRef<HTMLButtonElement>(null);
-  const lenis = useLenis();
   const desktop = useIsDesktop();
-  const p = useSceneProgress(ref);
+  const p = useSceneProgress();
   const [line, setLine] = useState<{ d: string; mid: Pt } | null>(null);
   const fired = useRef(false);
 
@@ -152,21 +156,22 @@ export function Families() {
   const title = useWindow(p, 0.02, 0.14);
   const flourish = useWindow(p, 0.08, 0.18);
   const subO = useTransform(p, [0.12, 0.2], [0, 1]);
-  const rise = useWindow(p, 0.36, 0.46);
+  const rise = useWindow(p, 0.38, 0.46);
   const ghatScale = useTransform(rise, [0, 0.7, 1], [0, 1.12, 1]);
   const ghatY = useTransform(rise, [0, 1], [30, 0]);
-  const propsO = useTransform(p, [0.4, 0.5], [0, 1]);
-  const propsY = useTransform(p, [0.4, 0.5], [40, 0]);
+  const propsO = useTransform(p, [0.4, 0.48], [0, 1]);
+  const propsY = useTransform(p, [0.4, 0.48], [40, 0]);
   const thread = useWindow(p, THREAD[0], THREAD[1]);
   const tie = useWindow(p, TIE[0], TIE[1]);
   const knotScale = useTransform(tie, [0, 0.7, 1], [0, 1.3, 1]);
   const knotRotate = useTransform(tie, [0, 1], [-140, 0]);
 
-  // desktop: both families named at once; phone: groom's side first, then bride's side
-  const deskGroom = useTransform(p, [0.28, 0.36], [0, 1]);
-  const deskBride = useTransform(p, [0.34, 0.42], [0, 1]);
-  const soloGroom = useTransform(p, [0.3, 0.36, 0.62, 0.66], [0, 1, 1, 0]);
-  const soloBride = useTransform(p, [0.66, 0.72], [0, 1]);
+  // one tap names the groom's family, the next the bride's. A computer keeps
+  // both on screen; a phone has room for one at a time.
+  const deskGroom = useTransform(p, [0.54, 0.66], [0, 1]);
+  const deskBride = useTransform(p, [0.76, 0.92], [0, 1]);
+  const soloGroom = useTransform(p, [0.54, 0.64, 0.72, 0.78], [0, 1, 1, 0]);
+  const soloBride = useTransform(p, [0.8, 0.92], [0, 1]);
 
   useEffect(() => {
     const measure = () => {
@@ -205,16 +210,10 @@ export function Families() {
     [tie],
   );
 
-  const onTap = (side: Side, el: HTMLElement | null) => {
+  // the prajapati comes to bless the family that was tapped (the tap still plays the scene on)
+  const onTap = (_side: Side, el: HTMLElement | null) => {
     const r = el?.getBoundingClientRect();
     if (r) visit(r.left + r.width / 2, r.top + r.height * 0.25);
-    if (desktop) return;
-    // on a phone, tapping a family brings up their names
-    const sec = ref.current;
-    if (!sec) return;
-    const travel = sec.offsetHeight - window.innerHeight;
-    const to = sec.offsetTop + travel * (side === 'groom' ? 0.46 : 0.8);
-    glide(lenis, to, 1.4);
   };
 
   const blessGhat = () => {
@@ -223,7 +222,7 @@ export function Families() {
   };
 
   return (
-    <PinnedScene id="families" className="fm" length={2.8} sceneRef={ref}>
+    <PinnedScene id="families" className="fm" sceneRef={ref}>
       <motion.div className="alpona-mark fm-mark" style={{ rotate: markTurn }} aria-hidden="true" />
       <span className="fm-floor" aria-hidden="true" />
 

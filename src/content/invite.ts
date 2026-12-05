@@ -105,11 +105,22 @@ export interface LocalizedInvite {
   };
   footer: {
     line: string;
-    shower: string;
-    share: string;
-    shareText: string;
-    copied: string;
     names: string;
+  };
+  /** What each tap does, shown at the bottom of the screen. One line per step; the last step says `next`. */
+  taps: {
+    next: string;
+    top: string[];
+    groom: string[];
+    bride: string[];
+    story: string[];
+    families: string[];
+    eventsOpen: string;
+    eventsNext: string;
+    letter: string[];
+    prevEvent: string;
+    nextEvent: string;
+    readMore: string;
   };
   music: {
     play: string;
@@ -300,11 +311,21 @@ export const invite = {
     },
     footer: {
       line: 'আসবেন কিন্তু।',
-      shower: 'ফুল ছড়ান',
-      share: 'নিমন্ত্রণ পাঠান',
-      shareText: 'আদিত্য ও বিমূর্ত্তার বউভাতের সাদর নিমন্ত্রণ',
-      copied: 'লিংক কপি হয়েছে',
       names: 'আদিত্য ও বিমূর্ত্তা',
+    },
+    taps: {
+      next: 'এগিয়ে যেতে ট্যাপ করুন',
+      top: ['ট্যাপ করে নিমন্ত্রণ খুলুন'],
+      groom: ['ট্যাপ করে মালা সরান'],
+      bride: ['ট্যাপ করে দরজা খুলুন'],
+      story: ['ট্যাপ করে পর্দা সরান', 'ট্যাপ করুন, গল্প এগোবে', 'ট্যাপ করুন, গল্প এগোবে'],
+      families: ['ট্যাপ করুন, দুই বাড়ির সবাই আসবেন', 'ট্যাপ করে পাত্রের পরিচয় দেখুন', 'ট্যাপ করে পাত্রীর পরিচয় দেখুন'],
+      eventsOpen: 'ট্যাপ করে পট খুলুন',
+      eventsNext: 'ট্যাপ করুন, পরের অনুষ্ঠান',
+      letter: ['ট্যাপ করে চিঠি খুলুন'],
+      prevEvent: 'আগের অনুষ্ঠান',
+      nextEvent: 'পরের অনুষ্ঠান',
+      readMore: 'ট্যাপ করুন, বাকিটা দেখুন',
     },
     music: {
       play: 'সঙ্গীত বাজান',
@@ -469,11 +490,21 @@ export const invite = {
     },
     footer: {
       line: 'See You There',
-      shower: 'Shower Petals',
-      share: 'Share Invite',
-      shareText: 'Wedding Reception Invitation — Aditya & Bimurta',
-      copied: 'Link copied to clipboard',
       names: 'Aditya & Bimurta',
+    },
+    taps: {
+      next: 'Tap to continue',
+      top: ['Tap to open the invitation'],
+      groom: ['Tap to part the flowers'],
+      bride: ['Tap to open the doors'],
+      story: ['Tap to open the curtain', 'Tap for the next part', 'Tap for the next part'],
+      families: ['Tap to bring in both families', "Tap to meet the groom's family", "Tap to meet the bride's family"],
+      eventsOpen: 'Tap to unroll the scroll',
+      eventsNext: 'Tap for the next ceremony',
+      letter: ['Tap to open the letter'],
+      prevEvent: 'Previous ceremony',
+      nextEvent: 'Next ceremony',
+      readMore: 'Tap to read on',
     },
     music: {
       play: 'Play music',

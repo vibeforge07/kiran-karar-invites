@@ -1,0 +1,121 @@
+/* space kept free at the foot of every screen for the tap hint */
+:root {
+  --hint-room: 66px;
+}
+
+.tap-hint-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* অনুষ্ঠান keeps its arrows and count on the bottom line */
+.tap-hint-dock.tap-hint-at-events {
+  bottom: max(70px, calc(env(safe-area-inset-bottom) + 64px));
+}
+
+.tap-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  background: rgba(78, 10, 14, 0.86);
+  border: 1.5px solid rgba(242, 213, 143, 0.7);
+  box-shadow:
+    0 10px 26px -10px rgba(30, 2, 4, 0.7),
+    inset 0 1px 0 rgba(255, 241, 196, 0.18);
+  color: #fff1d6;
+  font-size: 16px;
+  line-height: 1.25;
+  white-space: nowrap;
+  /* a tap on the pill is a tap on the card, never on a button hidden under it */
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tap-hint-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tap-hint-finger {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: #f2d58f;
+}
+
+.tap-hint-finger svg {
+  width: 22px;
+  height: 22px;
+  translate: 2px 2px;
+  animation: tap-press 1.6s ease-in-out infinite;
+}
+
+.tap-hint-ring {
+  position: absolute;
+  left: 9px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #f2d58f;
+  opacity: 0;
+  animation: tap-ring 1.6s ease-out infinite;
+}
+
+@keyframes tap-press {
+  0%,
+  55%,
+  100% {
+    scale: 1;
+  }
+  20% {
+    scale: 0.86;
+  }
+}
+
+@keyframes tap-ring {
+  0%,
+  15% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  22% {
+    opacity: 0.9;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    scale: 2.1;
+  }
+}
+
+html[lang='en'] .tap-hint {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 1024px) {
+  .tap-hint-dock {
+    bottom: 28px;
+  }
+  .tap-hint-dock.tap-hint-at-events {
+    bottom: 68px;
+  }
+  .tap-hint {
+    font-size: 17px;
+    padding: 9px 22px 9px 12px;
+  }
+}

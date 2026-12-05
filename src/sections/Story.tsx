@@ -58,7 +58,7 @@ function Knot({ tie }: { tie: MotionValue<number> }) {
   );
 }
 
-/** One line of the story, lit while the scroll is on it. */
+/** One line of the story, lit while the story is on it. */
 function Beat({
   p,
   i,
@@ -136,7 +136,7 @@ export function Story() {
   const world = useRef<HTMLDivElement>(null);
   const couple = useRef<HTMLDivElement>(null);
   const beatsRef = useRef<HTMLOListElement>(null);
-  const p = useSceneProgress(ref);
+  const p = useSceneProgress();
   const [hasArt, setHasArt] = useState(false);
   const [paths, setPaths] = useState<string[]>([]);
 
@@ -176,7 +176,7 @@ export function Story() {
   }, [hasArt, lang]);
 
   return (
-    <PinnedScene id="story" className="st" length={3.8} sceneRef={ref}>
+    <PinnedScene id="story" className="st" sceneRef={ref}>
       <div className="st-world" ref={world}>
         <motion.span className="st-spot" style={{ opacity: spot }} aria-hidden="true" />
 

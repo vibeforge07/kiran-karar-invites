@@ -26,11 +26,71 @@ html {
 }
 
 body {
-  min-height: 100svh;
   background: var(--maroon);
   color: var(--ink);
   line-height: 1.6;
   overflow-x: hidden;
+}
+
+/*
+ * The card is played by taps, one full screen at a time (lib/deck.tsx). The
+ * page itself never scrolls: no pull-to-refresh, no bounce, and quick double
+ * taps never zoom.
+ */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.deck {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  translate: 0 0;
+  transition: translate 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: translate;
+}
+
+/* to come waits below, already seen waits above: a turn slides like a page */
+.page[data-pos='1'] {
+  translate: 0 100%;
+}
+
+.page[data-pos='-1'] {
+  translate: 0 -100%;
+}
+
+/* the letter and the dates may be taller than a small phone: they scroll inside */
+.page-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-scroll > .block {
+  min-height: 100%;
+  /* the end of the page clears the tap hint */
+  padding-bottom: calc(clamp(72px, 12vw, 140px) + var(--hint-room));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition-duration: 0.01ms;
+  }
 }
 
 img {

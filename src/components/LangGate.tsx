@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useLenis } from 'lenis/react';
 import { invite } from '../content/invite';
 import { useLang, type Lang } from '../lib/lang';
 import { EASE } from './Reveal';
@@ -11,24 +10,21 @@ const SCROLL_KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 
 /**
  * The very first screen: the guest picks বাংলা or English. Nothing scrolls
  * until they do. The pick is also the tap that lets the music start, and it
- * sets the card playing (cover animation, then the auto-scroll).
+ * sets the card playing (the cover drops in; taps take it from there).
  */
 export function LangGate({ open, onPick }: { open: boolean; onPick: () => void }) {
   const { lang, setLang } = useLang();
-  const lenis = useLenis();
 
   // lock the page while the gate is up
   useEffect(() => {
     const root = document.documentElement;
     if (!open) {
       root.classList.remove('is-locked');
-      lenis?.start();
       return;
     }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
     root.classList.add('is-locked');
-    lenis?.stop();
     const block = (e: Event) => e.preventDefault();
     const keys = (e: KeyboardEvent) => {
       if (SCROLL_KEYS.includes(e.key) && !(e.target as Element | null)?.closest?.('button')) e.preventDefault();
@@ -41,7 +37,7 @@ export function LangGate({ open, onPick }: { open: boolean; onPick: () => void }
       window.removeEventListener('touchmove', block);
       window.removeEventListener('keydown', keys);
     };
-  }, [open, lenis]);
+  }, [open]);
 
   const pick = (next: Lang) => {
     setLang(next);

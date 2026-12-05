@@ -1,6 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { ReactLenis } from 'lenis/react';
 import { Opening } from './sections/Opening';
 import { Groom } from './sections/Groom';
 import { Bride } from './sections/Bride';
@@ -16,60 +15,72 @@ import { Prajapati } from './components/Prajapati';
 import { PaintDefs } from './components/Scene';
 import { MusicPlayer } from './components/MusicPlayer';
 import { LangToggle } from './components/LangToggle';
-import { AutoScroll } from './components/AutoScroll';
 import { LangGate } from './components/LangGate';
+import { TapHint } from './components/TapHint';
 import { useIsDesktop } from './components/Img';
 import { LangProvider } from './lib/lang';
+import { DeckProvider, Page } from './lib/deck';
 import { warmUp } from './lib/phoneArt';
-import { settleSections } from './lib/settle';
 
-/** Smooth wheel on a computer; a phone scrolls natively, with nothing in the way. */
-function Scroller({ smooth, children }: { smooth: boolean; children: ReactNode }) {
-  if (!smooth) return <>{children}</>;
-  return (
-    <ReactLenis root options={{ lerp: 0.09, smoothWheel: true }}>
-      {children}
-    </ReactLenis>
-  );
-}
-
+/**
+ * The card is a stack of full screens played by taps (lib/deck.tsx): a tap
+ * plays the next step of the screen in front, and only a finished screen
+ * gives way to the next one.
+ */
 export function App() {
   const desktop = useIsDesktop();
-  // the guest picks a language first; then the cover plays and the card starts moving
+  // the guest picks a language first; then the cover plays
   const [started, setStarted] = useState(false);
   const begin = () => {
     setStarted(true);
     window.dispatchEvent(new CustomEvent('gaatchhora:start'));
   };
   useEffect(warmUp, []);
-  useEffect(settleSections, []);
   return (
     <LangProvider>
-      <Scroller smooth={desktop}>
+      <DeckProvider>
         <MotionConfig reducedMotion="user">
           <PaintDefs />
           <LangGate open={!started} onPick={begin} />
           <LangToggle />
           <MusicPlayer />
-          <AutoScroll />
           {desktop && <FootprintsProgress />}
           <Petals />
           <Prajapati />
+          <TapHint />
           <div className="paper-grain" aria-hidden="true" />
-          <main>
+          <main className="deck">
             {/* remounted on the pick so its drop-in animation plays in front of the guest */}
-            <Opening key={started ? 'go' : 'wait'} />
-            <Groom />
-            <Bride />
-            <Story />
-            <Families />
-            <Events />
-            <Letter />
-            <Schedule />
+            <Page id="top">
+              <Opening key={started ? 'go' : 'wait'} />
+            </Page>
+            <Page id="groom">
+              <Groom />
+            </Page>
+            <Page id="bride">
+              <Bride />
+            </Page>
+            <Page id="story">
+              <Story />
+            </Page>
+            <Page id="families">
+              <Families />
+            </Page>
+            <Page id="events">
+              <Events />
+            </Page>
+            <Page id="letter" scroll>
+              <Letter />
+            </Page>
+            <Page id="schedule" scroll>
+              <Schedule />
+            </Page>
+            <Page id="footer">
+              <Footer />
+            </Page>
           </main>
-          <Footer />
         </MotionConfig>
-      </Scroller>
+      </DeckProvider>
     </LangProvider>
   );
 }

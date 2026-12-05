@@ -4,7 +4,7 @@ import { artUrl } from '../lib/phoneArt';
 /**
  * One full-screen canvas for everything that floats: slow gold dust all the
  * time, falling flowers when the `petal-*` sprites exist, and a burst of both
- * wherever the guest taps (or when a scene calls `shower()`).
+ * wherever the guest taps (lib/deck.tsx) or a scene calls `shower()`.
  */
 
 type P = {
@@ -127,13 +127,7 @@ export function Petals() {
     };
     window.addEventListener(EVENT, onShower);
 
-    // a tap on empty page throws a small handful
-    const onTap = (e: PointerEvent) => {
-      const el = e.target as HTMLElement | null;
-      if (el?.closest('button, a, input, textarea, [role="tab"]')) return;
-      shower(e.clientX, e.clientY, 12, 0.8);
-    };
-    window.addEventListener('pointerdown', onTap);
+    // taps throw flowers through lib/deck.tsx: every tap on the card, bigger when it plays a step
 
     let raf = 0;
     let last = performance.now();
@@ -202,7 +196,6 @@ export function Petals() {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       window.removeEventListener(EVENT, onShower);
-      window.removeEventListener('pointerdown', onTap);
     };
   }, []);
 

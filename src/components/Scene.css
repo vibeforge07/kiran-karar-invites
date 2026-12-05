@@ -1,73 +1,26 @@
 /*
- * A phone's address bar hides as you scroll, so the screen grows from 100svh
- * to 100lvh. The stage is built for the taller one (or a strip of the page
- * shows under it); things that sit on its bottom edge rise by --lift.
+ * Every scene is one full screen of the deck (lib/deck.tsx), so nothing sits
+ * under a moving address bar any more. --lift stays for the old rules.
  */
 :root {
   --lift: 0px;
 }
 
-@supports (height: 100lvh) {
-  :root {
-    --lift: calc(100lvh - 100svh);
-  }
-}
-
 .pin {
   position: relative;
-  height: calc(var(--len) * 100svh + var(--lift));
+  height: 100%;
 }
 
 .pin-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  height: calc(100svh + var(--lift));
+  position: relative;
+  height: 100%;
   overflow: hidden;
   isolation: isolate;
 }
 
-.pin:not([data-near]):not(#top) > .pin-stage {
-  visibility: hidden;
-  content-visibility: hidden;
-}
-
-.pin:not([data-near]) * {
+/* screens away from the one in front keep still */
+.page:not([data-near]) * {
   animation-play-state: paused !important;
-}
-
-/*
- * Touch: one flick never runs past a section. It stops where a scene begins
- * (whole on the screen, nothing revealed yet) and where it ends (everything
- * revealed); in between the finger moves freely. Only browsers new enough to
- * scroll freely inside a tall snap area get this; lib/settle.ts does a simpler
- * version for the rest.
- */
-@media (pointer: coarse) {
-  @supports (animation-timeline: scroll()) {
-    html {
-      scroll-snap-type: y mandatory;
-    }
-    html.is-gliding {
-      scroll-snap-type: none;
-    }
-    .pin,
-    .block,
-    .ft {
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-    }
-    .pin::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: var(--lift);
-      width: 1px;
-      height: 1px;
-      scroll-snap-align: end;
-      scroll-snap-stop: always;
-    }
-  }
 }
 
 .ink-title {
@@ -123,7 +76,7 @@
   .ink-title {
     text-shadow: 0 1px 0 rgba(255, 244, 214, 0.45);
   }
-  .pin[data-near] .ink-title {
+  .page[data-near] .ink-title {
     will-change: transform;
   }
 }

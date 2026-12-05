@@ -1,14 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useAnimationControls,
-  useAnimationFrame,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useVelocity,
-} from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { motion, useAnimationControls, useAnimationFrame, useMotionValue } from 'motion/react';
 import { shower } from './Petals';
+import { useDeck } from '../lib/deck';
 import './Prajapati.css';
 
 const VISIT = 'gaatchhora:visit';
@@ -20,18 +13,17 @@ export function visit(x: number, y: number) {
 
 /**
  * The prajapati, the old emblem of Bengali wedding cards, keeps the guest
- * company down the page. It flaps faster when you scroll, and a tap sends it
- * on a little loop that leaves gold behind.
+ * company from the second screen on. It flaps faster for a moment at every
+ * turn of the card, and a tap sends it on a little loop that leaves gold behind.
  */
 export function Prajapati() {
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
+  const deck = useDeck();
+  const shown = deck.started && deck.index >= 1;
   const wingL = useMotionValue(0);
   const wingR = useMotionValue(0);
   const bob = useMotionValue(0);
   const phase = useRef(0);
   const speed = useRef(0.006);
-  const [shown, setShown] = useState(false);
   const fly = useAnimationControls();
   const travel = useAnimationControls();
   const btn = useRef<HTMLButtonElement>(null);
@@ -45,7 +37,6 @@ export function Prajapati() {
       const r = home.current?.getBoundingClientRect();
       if (!r || busy.current) return;
       busy.current = true;
-      setShown(true);
       const dx = x - (r.left + r.width / 2);
       const dy = y - (r.top + r.height / 2) - 30;
       speed.current = 0.05;
@@ -65,15 +56,14 @@ export function Prajapati() {
     return () => window.removeEventListener(VISIT, go);
   }, [travel]);
 
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    const on = y > window.innerHeight * 1.2;
-    if (on !== shown) setShown(on);
-  });
+  // a quick flutter whenever the card moves on
+  useEffect(() => {
+    speed.current = Math.max(speed.current, 0.03);
+  }, [deck.index, deck.step]);
 
   useAnimationFrame((_, delta) => {
     if (!shown) return;
-    const v = Math.min(1, Math.abs(velocity.get()) / 2400);
-    const target = 0.006 + v * 0.03;
+    const target = 0.006;
     speed.current += (target - speed.current) * 0.08;
     phase.current += delta * speed.current;
     // wings mostly open, folding up quickly and opening slowly
@@ -110,6 +100,7 @@ export function Prajapati() {
         type="button"
         className="pj-btn"
         aria-label="প্রজাপতি"
+        data-stay=""
         onClick={loop}
         animate={fly}
         style={{ y: bob }}

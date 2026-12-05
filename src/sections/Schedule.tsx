@@ -69,6 +69,7 @@ export function Schedule() {
                 role="tab"
                 aria-selected={lang === l}
                 className={`sc-lang ${lang === l ? 'is-on' : ''}`}
+                data-stay=""
                 onClick={() => setLang(l)}
               >
                 <span>{l === 'bn' ? 'বাংলা' : 'English'}</span>
@@ -87,7 +88,7 @@ export function Schedule() {
               {t.title}
             </motion.h2>
           </AnimatePresence>
-          <Flourish inView className="sc-flourish" />
+          <Flourish className="sc-flourish" />
         </Reveal>
 
         <div className={`sc-events ${t.events.length === 1 ? 'is-single' : ''} ${lang === 'en' ? 'is-en' : ''}`}>
@@ -146,7 +147,7 @@ export function Schedule() {
               </svg>
               {t.mapButton}
             </a>
-            <button type="button" className="sc-cal" onClick={downloadIcsFile}>
+            <button type="button" className="sc-cal" data-stay="" onClick={downloadIcsFile}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
                 <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />

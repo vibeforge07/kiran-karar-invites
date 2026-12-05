@@ -1,7 +1,5 @@
 import { useRef, useState } from 'react';
 import { motion, useAnimationControls, useTransform } from 'motion/react';
-import { useLenis } from 'lenis/react';
-import { glide } from '../lib/glide';
 import { invite } from '../content/invite';
 import { Img } from '../components/Img';
 import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '../components/Scene';
@@ -23,17 +21,15 @@ function DoorLeaf({ side }: { side: 'l' | 'r' }) {
   );
 }
 
-function Knocker({ onKnock, label }: { onKnock: () => void; label: string }) {
+/** The brass knocker swings when it is tapped; the tap itself opens the doors (lib/deck.tsx). */
+function Knocker({ label }: { label: string }) {
   const [hits, setHits] = useState(0);
   return (
     <motion.button
       type="button"
       className="br-knocker"
       aria-label={label}
-      onClick={() => {
-        setHits((h) => h + 1);
-        onKnock();
-      }}
+      onClick={() => setHits((h) => h + 1)}
       key={hits}
       initial={{ rotate: hits ? -28 : 0 }}
       animate={{ rotate: 0 }}
@@ -72,8 +68,7 @@ export function Bride() {
   const textRef = useRef<HTMLDivElement>(null);
   const hatRef = useRef<HTMLSpanElement>(null);
   const mukutRef = useRef<HTMLButtonElement>(null);
-  const lenis = useLenis();
-  const p = useSceneProgress(ref);
+  const p = useSceneProgress();
   const crown = useAnimationControls();
   const [pick, setPick] = useState('bride-bg');
   const words = splitTitle(t.title, invite[lang].couple.brideShort);
@@ -101,14 +96,6 @@ export function Bride() {
   const lineY = useTransform(p, [0.72, 0.82], [16, 0]);
   const cueOpacity = useTransform(p, [0, 0.06], [1, 0]);
 
-  const knock = () => {
-    const el = ref.current;
-    if (!el) return;
-    const travel = el.offsetHeight - window.innerHeight;
-    const to = el.offsetTop + travel * 0.9;
-    glide(lenis, to, 3.4);
-  };
-
   // the prajapati comes to bless her
   const bless = () => {
     const r = art.current?.getBoundingClientRect();
@@ -123,7 +110,7 @@ export function Bride() {
   };
 
   return (
-    <PinnedScene id="bride" className="br" length={3} sceneRef={ref}>
+    <PinnedScene id="bride" className="br" sceneRef={ref}>
       <button ref={art} type="button" className="br-art" onClick={bless} aria-label={t.title}>
         <motion.span
           className="br-cam"
@@ -193,8 +180,7 @@ export function Bride() {
       </div>
 
       <motion.div className="br-knock" style={{ opacity: cueOpacity }}>
-        <Knocker onKnock={knock} label={t.knockerLabel} />
-        <span>{t.knockPrompt}</span>
+        <Knocker label={t.knockerLabel} />
       </motion.div>
     </PinnedScene>
   );

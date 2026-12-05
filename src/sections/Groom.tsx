@@ -1,7 +1,5 @@
 import { useRef, useState } from 'react';
 import { motion, useAnimationControls, useTransform, type MotionValue } from 'motion/react';
-import { useLenis } from 'lenis/react';
-import { glide } from '../lib/glide';
 import { invite } from '../content/invite';
 import { Img, useIsDesktop } from '../components/Img';
 import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '../components/Scene';
@@ -66,9 +64,8 @@ export function Groom() {
   const textRef = useRef<HTMLDivElement>(null);
   const hatRef = useRef<HTMLSpanElement>(null);
   const artRef = useRef<HTMLButtonElement>(null);
-  const lenis = useLenis();
   const desktop = useIsDesktop();
-  const p = useSceneProgress(ref);
+  const p = useSceneProgress();
   const hat = useAnimationControls();
   const fixing = useRef(false);
   const [pick, setPick] = useState('groom-bg');
@@ -90,14 +87,6 @@ export function Groom() {
   const toporOpacity = useTransform(drop, [0, 0.08], [0, 1]);
   const lineOpacity = useTransform(p, [0.7, 0.8], [0, 1]);
   const lineY = useTransform(p, [0.7, 0.8], [14, 0]);
-  const cueOpacity = useTransform(p, [0, 0.05], [1, 0]);
-
-  const part = () => {
-    const el = ref.current;
-    if (!el) return;
-    const to = el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.86;
-    glide(lenis, to, 3.2);
-  };
 
   const nudge = () => {
     if (!fixing.current) hat.start({ rotate: [0, -7, 5, -2, 0], transition: { duration: 0.8 } });
@@ -120,7 +109,7 @@ export function Groom() {
   };
 
   return (
-    <PinnedScene id="groom" className={`gr ${arch ? 'gr-is-arch' : 'gr-is-full'}`} length={2.8} sceneRef={ref}>
+    <PinnedScene id="groom" className={`gr ${arch ? 'gr-is-arch' : 'gr-is-full'}`} sceneRef={ref}>
       <TuniLights className="gr-lights" rows={2} swags={desktop ? 4 : 2} count={desktop ? 10 : 7} sag={13} />
 
       <div className="gr-area">
@@ -139,10 +128,6 @@ export function Groom() {
             <Strand key={`${n}-${i}`} i={i} n={n} p={p} swing={swing} />
           ))}
         </div>
-
-        <motion.button type="button" className="gr-cue" style={{ opacity: cueOpacity }} onClick={part}>
-          {t.cue}
-        </motion.button>
       </div>
 
       <div className="gr-text" ref={textRef}>

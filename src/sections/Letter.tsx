@@ -1,17 +1,21 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useMotionValueEvent } from 'motion/react';
 import { invite } from '../content/invite';
 import { Img } from '../components/Img';
 import { EASE } from '../components/Reveal';
 import { useGuestName } from '../lib/bn';
 import { useLang } from '../lib/lang';
+import { useSceneProgress } from '../lib/deck';
 import './Letter.css';
 
 export function Letter() {
   const { lang } = useLang();
   const t = invite[lang].letter;
   const guest = useGuestName();
+  // a tap opens the doors of the card (lib/deck.tsx plays 0 → 1); going back closes them
+  const p = useSceneProgress();
   const [open, setOpen] = useState(false);
+  useMotionValueEvent(p, 'change', (v) => setOpen(v > 0.001));
 
   const line = (delay: number) => ({
     initial: { opacity: 0, y: 10 },
@@ -25,12 +29,7 @@ export function Letter() {
       <Img srcs={['alpona-ring']} className="lt-orn lt-orn-b" />
 
       <div className="wrap lt-stage">
-        <motion.div
-          className="lt-card"
-          onViewportEnter={() => setOpen(true)}
-          viewport={{ once: true, margin: '0px 0px -62% 0px' }}
-          onClick={() => setOpen(true)}
-        >
+        <motion.div className="lt-card">
           <article className="lt-paper">
             <motion.p className="lt-blessing" {...line(0)}>{t.blessing}</motion.p>
             <motion.h2 className="lt-heading" {...line(0.1)}>{t.heading}</motion.h2>

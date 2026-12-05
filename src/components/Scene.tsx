@@ -1,58 +1,38 @@
-import { useEffect, type CSSProperties, type ReactNode, type RefObject } from 'react';
-import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { type ReactNode, type RefObject } from 'react';
+import { motion, useTransform, type MotionValue } from 'motion/react';
 import { useIsDesktop } from './Img';
 import { EASE } from './Reveal';
 import './Scene.css';
 
 /**
- * Progress 0..1 of a pinned scene: 0 when its top reaches the top of the
- * screen, 1 when its bottom reaches the bottom.
+ * Progress 0..1 of a scene. It used to follow the scroll; now taps play it
+ * from stop to stop (lib/deck.tsx).
  */
-export function useSceneProgress(ref: RefObject<HTMLElement | null>): MotionValue<number> {
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  return scrollYProgress;
-}
+export { useSceneProgress } from '../lib/deck';
 
 /** Map a progress window [a, b] to 0..1, clamped. */
 export function useWindow(p: MotionValue<number>, a: number, b: number): MotionValue<number> {
   return useTransform(p, [a, b], [0, 1], { clamp: true });
 }
 
-/** A tall wrapper with a sticky, full-screen stage inside. */
+/** A full-screen stage: one page of the card. */
 export function PinnedScene({
   id,
   className = '',
-  length,
   sceneRef,
   children,
   stageClassName = '',
 }: {
   id: string;
   className?: string;
-  /** Total height in screens, e.g. 2.6 */
-  length: number;
+  /** Old scroll length in screens; kept so the scenes read as before, unused now. */
+  length?: number;
   sceneRef: RefObject<HTMLElement | null>;
   children: ReactNode;
   stageClassName?: string;
 }) {
-  // scenes far from the screen are not painted and their lamps stop
-  useEffect(() => {
-    const el = sceneRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => el.toggleAttribute('data-near', e.isIntersecting), {
-      rootMargin: '70% 0px',
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [sceneRef]);
-
   return (
-    <section
-      ref={sceneRef}
-      id={id}
-      className={`pin ${className}`}
-      style={{ '--len': length } as CSSProperties}
-    >
+    <section ref={sceneRef} id={id} className={`pin ${className}`}>
       <div className={`pin-stage ${stageClassName}`}>{children}</div>
     </section>
   );

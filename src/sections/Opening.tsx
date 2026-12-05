@@ -1,30 +1,27 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { useLenis } from 'lenis/react';
 import { invite } from '../content/invite';
 import { Img } from '../components/Img';
 import { EASE } from '../components/Reveal';
 import { PinnedScene, useSceneProgress } from '../components/Scene';
 import { shower } from '../components/Petals';
-import { glide } from '../lib/glide';
 import { useGuestName } from '../lib/bn';
 import { useLang } from '../lib/lang';
 import './Opening.css';
 
 /**
- * The cover. Scroll (or tap the seal) and the sindoor spreads out of the seal
- * until the whole screen is red, with the gold alpona still turning on top.
+ * The cover. A tap (anywhere) and the sindoor spreads out of the seal until
+ * the whole screen is red, with the gold alpona still turning on top.
  */
 export function Opening() {
   const ref = useRef<HTMLElement>(null);
   const sealRef = useRef<HTMLButtonElement>(null);
-  const lenis = useLenis();
   const guest = useGuestName();
   const { lang } = useLang();
   const t = invite[lang].opening;
-  const p = useSceneProgress(ref);
+  const p = useSceneProgress();
 
-  // scroll story
+  // the cover's story, played by the first tap
   const bgScale = useTransform(p, [0, 0.6], [1, 1.12]);
   const hint = useTransform(p, [0, 0.08], [1, 0]);
   const leftX = useTransform(p, [0, 0.32], ['0%', '-60%']);
@@ -41,7 +38,6 @@ export function Opening() {
   const nameColor = useTransform(p, [0.3, 0.5], ['#6E0F14', '#E9C982']);
   const dateColor = useTransform(p, [0.3, 0.5], ['#5B3A2C', '#FFF1D6']);
   const guestColor = useTransform(p, [0.3, 0.5], ['#B3121B', '#FFF1D6']);
-  const endHint = useTransform(p, [0.66, 0.78], [0, 1]);
   // the decorations leave as the sindoor spreads: toran and malas up, flowers down
   const hangY = useTransform(p, [0.04, 0.34], ['0%', '-115%'], { ease: (v) => v * v });
   const bedY = useTransform(p, [0.04, 0.3], ['0%', '115%'], { ease: (v) => v * v });
@@ -61,24 +57,15 @@ export function Opening() {
     my.set((e.clientY / window.innerHeight) * 2 - 1);
   };
 
+  // a tap on the seal itself throws gold out of it too (the tap still plays the card on)
   const play = () => {
     window.dispatchEvent(new CustomEvent('gaatchhora:play-music'));
     const r = sealRef.current?.getBoundingClientRect();
     if (r) shower(r.left + r.width / 2, r.top + r.height / 2, 34, 1.1);
-    const el = ref.current;
-    if (!el) return;
-    const to = el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.72;
-    glide(lenis, to, 2.6);
-  };
-
-  const goNext = () => {
-    const next = document.getElementById('groom');
-    if (!next) return;
-    glide(lenis, next, 1.6);
   };
 
   return (
-    <PinnedScene id="top" className="op" length={2.3} sceneRef={ref}>
+    <PinnedScene id="top" className="op" sceneRef={ref}>
       <div className="op-stage" onPointerMove={onMove}>
         <motion.div className="op-bgwrap" style={{ scale: bgScale }}>
           <Img srcs={['opening-paper']} wide="opening-paper-wide" className="op-bg" eager />
@@ -267,23 +254,6 @@ export function Opening() {
           </motion.div>
         </motion.div>
 
-        <motion.button type="button" className="op-hint op-hint-tap" onClick={play} style={{ opacity: hint }}>
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 2.1 }}>
-            {t.tapHint}
-          </motion.span>
-        </motion.button>
-
-        <motion.button type="button" className="op-hint op-hint-end" onClick={goNext} style={{ opacity: endHint }}>
-          <span>{t.hint}</span>
-          <motion.svg
-            viewBox="0 0 20 28"
-            aria-hidden="true"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <path d="M10 2v22M3 17l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </motion.svg>
-        </motion.button>
       </div>
     </PinnedScene>
   );

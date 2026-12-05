@@ -81,6 +81,7 @@ export function MusicPlayer() {
       <button
         type="button"
         className={`bgm-btn ${isPlaying ? 'is-playing' : 'is-paused'}`}
+        data-stay=""
         onClick={toggleMusic}
         aria-label={isPlaying ? labels.pause : labels.play}
         title={isPlaying ? labels.pause : labels.play}

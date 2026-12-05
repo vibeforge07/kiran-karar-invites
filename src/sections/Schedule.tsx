@@ -38,7 +38,7 @@ function Digit({ value }: { value: string }) {
 }
 
 export function Schedule() {
-  const { lang, setLang } = useLang();
+  const { lang } = useLang();
   const t = invite[lang].schedule;
   const now = useNow();
   const target = new Date(invite.countdownTarget).getTime();
@@ -60,21 +60,6 @@ export function Schedule() {
       <div className="alpona-mark sc-mark" />
       <div className="wrap">
         <Reveal className="head">
-          <div className="sc-switch" role="tablist" aria-label="Language">
-            {(['bn', 'en'] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                role="tab"
-                aria-selected={lang === l}
-                className={`sc-lang ${lang === l ? 'is-on' : ''}`}
-                data-stay=""
-                onClick={() => setLang(l)}
-              >
-                <span>{l === 'bn' ? 'বাংলা' : 'English'}</span>
-              </button>
-            ))}
-          </div>
           <AnimatePresence mode="wait" initial={false}>
             <motion.h2
               key={lang}

@@ -7,5 +7,7 @@ export default defineConfig({
   server: {
     port: 5240,
     strictPort: true,
+    // raw source pictures (and half-finished browser downloads) are not part of the site
+    watch: { ignored: ['**/chatgpt generated/**', '**/art/**'] },
   },
 });

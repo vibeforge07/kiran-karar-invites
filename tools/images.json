@@ -314,6 +314,14 @@
     ]
   },
   {
+    "name": "event-bhatkapor",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
     "name": "card-cover",
     "key": null,
     "extract": [

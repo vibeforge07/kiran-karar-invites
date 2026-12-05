@@ -14,9 +14,9 @@ Optional upgrade later: `door-left` / `door-right` (the bride scene's doors are 
 2. Touch only `art/raw/`, `public/img/` and `STATUS.md`. No code changes.
 3. Commit `public/img/<file>.webp` + `STATUS.md`.
 
-## অনুষ্ঠান: 3 ceremonies still on borrowed pictures (2026-12-06)
+## অনুষ্ঠান: all 8 ceremonies have their own picture (2026-12-06)
 
-The ceremony list now has 8 items. Until these exist, `বউবরণ` shows `event-biye`, `জলসা` shows `event-mehendi` and `বউভাত` shows `event-bouvat` (the same picture as `ভাত-কাপড়`, which it really shows). Make each in ChatGPT with two attachments: one current event picture (for example `art/raw/event-bouvat.png`) as the style reference, and `art/raw/gaatchhora.png` for the faces. Save as `art/raw/<file>.png` (4:3 landscape); the entries are already in `tools/images.json`, so `npm run img -- <file>` makes the web and phone copies. Then point the item's `image` in `src/content/invite.ts` at it.
+`event-bouboron`, `event-jalsa`, `event-bhatkapor` (the groom feeding the bride) and `event-boubhat` (the rajbari reception) came from the client's ChatGPT set; `event-aiburobor` / `event-aiburokone` are the two halves of `event-aiburobhat`. `event-mehendi` and `event-bouvat` are no longer used. The prompts below are kept for remakes: attach one current event picture as the style reference and `art/raw/gaatchhora.png` for the faces, save as `art/raw/<file>.png` (4:3), run `npm run img -- <file>`.
 
 ### `event-bouboron` (বউবরণ)
 ```

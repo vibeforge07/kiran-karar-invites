@@ -84,4 +84,7 @@
 - Not done / problems:
   - `family-groom` and subsequent groups (6. favicon, 7. props/toran, 8. portraits, 9. events, 10. big scenes, 11. stage cloth) were paused due to model quota exhaustion (429 RESOURCE_EXHAUSTED; resets in ~4 hours at ~20:43 UTC).
 
-
+## Tap-driven card by Claude (2026-12-05)
+- Done: the whole card now plays by taps, one full screen at a time (src/lib/deck.tsx). Every section has stops on its old 0..1 timeline; a tap plays to the next stop, and only a finished section lets the next one in. A tap during a step only hurries it. Each waiting step shows a tap hint at the foot ("ট্যাপ করে মালা সরান", "ট্যাপ করে দরজা খুলুন", "এগিয়ে যেতে ট্যাপ করুন"...), strings in invite.ts `taps`. Every tap throws flowers at the finger, a bigger handful when it plays a step. দুই বাড়ি is 4 taps (title + decor on arrival, families, পাত্র, পাত্রী). অনুষ্ঠান has ‹ › arrows around the count. The letter and the dates are taller than a phone: taps read them down to the end first. Footer buttons (ফুল ছড়ান, নিমন্ত্রণ পাঠান) removed. Keyboard arrows step forward/back on a computer.
+- Removed: Lenis, AutoScroll ("নিজে থেকে চলুক"), scroll snapping (settle.ts, glide.ts).
+- Rule from now on: no scroll-driven animation. A new scene gets a `stops` entry in PLAN (lib/deck.tsx) and hint lines in invite.ts `taps`.

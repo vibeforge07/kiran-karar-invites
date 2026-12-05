@@ -1,6 +1,6 @@
 # গাঁটছড়া: Bengali wedding invitation (React)
 
-A scroll-through Bengali wedding card: শুভ বিবাহ opening, bride and groom scenes, their little story, both families, five rituals, the invitation letter, dates with a countdown.
+A tap-through Bengali wedding card (one screen at a time, see src/lib/deck.tsx): শুভ বিবাহ opening, bride and groom scenes, their little story, both families, five rituals, the invitation letter, dates with a countdown.
 
 Built step by step by Antigravity. Start with `ANTIGRAVITY.md`, then `docs/`.
 

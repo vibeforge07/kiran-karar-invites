@@ -134,7 +134,7 @@ export const invite = {
   meta: {
     bn: {
       title: 'শুভ বউভাত | কিরন ও সংকলিতা',
-      description: 'শুভ বউভাত ও প্রীতিভোজ — কিরন কারার ও সংকলিতা চক্রবর্তী। বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)।',
+      description: 'শুভ বউভাত ও প্রীতিভোজ — কিরন কারার ও সংকলিতা চক্রবর্তী। বৃহস্পতিবার, ২৮শে জানুয়ারি ২০২৭।',
     },
     en: {
       title: 'Wedding Reception | Kiran & Sankalita',
@@ -167,7 +167,7 @@ export const invite = {
       titleTop: 'শুভ',
       titleBottom: 'বউভাত',
       names: 'কিরন ও সংকলিতা',
-      date: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩',
+      date: 'বৃহস্পতিবার, ২৮শে জানুয়ারি ২০২৭',
       hint: 'নিচে নামুন',
       tapHint: 'ছুঁয়ে দেখুন',
       guestLine: '{name}, আপনার সাদর নিমন্ত্রণ রইল',
@@ -238,35 +238,35 @@ export const invite = {
           id: 'aiburobhat',
           image: 'event-aiburobhat',
           name: 'আইবুড়ো ভাত',
-          day: 'সোমবার, ১০ই মাঘ ১৪৩৩',
+          day: 'সোমবার, ২৫শে জানুয়ারি ২০২৭',
           time: 'দুপুর ১টা',
         },
         {
           id: 'mehendi',
           image: 'event-mehendi',
           name: 'মেহেন্দি',
-          day: 'সোমবার, ১০ই মাঘ ১৪৩৩',
+          day: 'সোমবার, ২৫শে জানুয়ারি ২০২৭',
           time: 'সন্ধে ৬টা',
         },
         {
           id: 'gayeholud',
           image: 'event-gayeholud',
           name: 'গায়ে হলুদ',
-          day: 'মঙ্গলবার, ১১ই মাঘ ১৪৩৩',
+          day: 'মঙ্গলবার, ২৬শে জানুয়ারি ২০২৭',
           time: 'সকাল ৯টা',
         },
         {
           id: 'biye',
           image: 'event-biye',
           name: 'বিয়ে',
-          day: 'মঙ্গলবার, ১১ই মাঘ ১৪৩৩',
+          day: 'মঙ্গলবার, ২৬শে জানুয়ারি ২০২৭',
           time: 'রাত ৮টা',
         },
         {
           id: 'bouvat',
           image: 'event-bouvat',
           name: 'বউভাত',
-          day: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩',
+          day: 'বৃহস্পতিবার, ২৮শে জানুয়ারি ২০২৭',
           time: 'সন্ধে ৭টা থেকে',
         },
       ],
@@ -278,7 +278,7 @@ export const invite = {
       guestSalutation: 'প্রিয় {name},',
       paragraphs: [
         'প্রজাপতির আশীর্বাদে আমাদের পুত্র কল্যাণীয় কিরন কারার-এর শুভ পরিণয় সম্পন্ন হতে চলেছে গড়িয়া, কোলকাতা - ৮৪ নিবাসী শ্রী দীপঙ্কর চক্রবর্তী ও শ্রীমতী জয়ন্তী চক্রবর্তীর কন্যা কল্যাণীয়া সংকলিতা চক্রবর্তী (দিয়া)-র সঙ্গে।',
-        'এই শুভ লগ্নে আগামী ১৩ই মাঘ ১৪৩৩, বৃহস্পতিবার (ইং ২৮শে জানুয়ারি ২০২৭), সন্ধে ৭টা থেকে “আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর প্রাঙ্গণে নবদম্পতির শুভ বউভাত ও প্রীতিভোজের আয়োজন করা হয়েছে।',
+        'এই শুভ লগ্নে আগামী ২৮শে জানুয়ারি ২০২৭, বৃহস্পতিবার, সন্ধে ৭টা থেকে “আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর প্রাঙ্গণে নবদম্পতির শুভ বউভাত ও প্রীতিভোজের আয়োজন করা হয়েছে।',
         'উক্ত প্রীতিভোজে আপনি সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করলে আমরা বিশেষভাবে আনন্দিত ও বাধিত হব।',
         'পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।',
       ],
@@ -292,7 +292,7 @@ export const invite = {
       events: [
         {
           title: 'প্রীতিভোজ (বউভাত)',
-          date: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)',
+          date: 'বৃহস্পতিবার, ২৮শে জানুয়ারি ২০২৭',
           time: 'সন্ধে ৭টা থেকে',
           venueLabel: 'স্থান',
           venue: '“আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর',
@@ -457,7 +457,7 @@ export const invite = {
       guestSalutation: 'Dear {name},',
       paragraphs: [
         'With the blessings of the Almighty, we joyfully invite you to celebrate the Wedding Reception of our son Kiran Karar and Sankalita Chakraborty (Diya), daughter of Mr. Dipankar Chakraborty and Mrs. Jayanti Chakraborty of Garia, Kolkata - 84.',
-        'Please join us on Thursday, 28th January 2027 (13th Magh 1433), from 7:00 PM onwards at “Alo Tourism” - KMDA Park, Chandannagar, to bless the newlyweds and share an evening of warmth and celebration.',
+        'Please join us on Thursday, 28th January 2027, from 7:00 PM onwards at “Alo Tourism” - KMDA Park, Chandannagar, to bless the newlyweds and share an evening of warmth and celebration.',
         'Your gracious presence with family will make this occasion truly memorable for us.',
         'Kindly treat this invitation as our personal call.',
       ],
@@ -471,7 +471,7 @@ export const invite = {
       events: [
         {
           title: 'Wedding Reception',
-          date: 'Thursday, 28 January 2027 (13th Magh 1433)',
+          date: 'Thursday, 28 January 2027',
           time: '7:00 PM onwards',
           venueLabel: 'Venue',
           venue: '“Alo Tourism” - KMDA Park, Chandannagar',

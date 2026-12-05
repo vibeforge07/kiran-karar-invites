@@ -5,7 +5,6 @@ import { Reveal, EASE } from '../components/Reveal';
 import { Img } from '../components/Img';
 import { Flourish } from '../components/Scene';
 import { toBnDigits } from '../lib/bn';
-import { downloadIcsFile } from '../lib/ics';
 import { useLang } from '../lib/lang';
 import './Schedule.css';
 
@@ -147,13 +146,6 @@ export function Schedule() {
               </svg>
               {t.mapButton}
             </a>
-            <button type="button" className="sc-cal" data-stay="" onClick={downloadIcsFile}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-              {t.calendarButton}
-            </button>
           </div>
         </Reveal>
       </div>

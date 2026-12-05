@@ -14,7 +14,8 @@ import { invite } from '../content/invite';
 
 /** অনুষ্ঠান: title on arrival, a tap unrolls the pata, then one tap per ceremony (Events.tsx SLIDE window). */
 function eventsPlan(n: number): SectionPlan {
-  const stops = [0.1, 0.24];
+  // arrival stops before the rollers part (Events ROLL starts at 0.08), so the first tap opens the whole pata
+  const stops = [0.08, 0.24];
   for (let k = 1; k < n; k++) stops.push(0.22 + (0.69 * k) / (n - 1));
   return { id: 'events', stops, durations: [1.5, ...Array(Math.max(0, n - 1)).fill(1.1)], intro: 1.1 };
 }

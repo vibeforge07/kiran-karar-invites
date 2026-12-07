@@ -122,6 +122,10 @@ export interface LocalizedInvite {
     prevEvent: string;
     nextEvent: string;
     readMore: string;
+    /** the ‹ › corner arrows */
+    back: string;
+    forward: string;
+    navLabel: string;
   };
   music: {
     play: string;
@@ -130,7 +134,7 @@ export interface LocalizedInvite {
 }
 
 export const invite = {
-  receptionMapUrl: 'https://www.google.com/maps/search/?api=1&query=Gopinath+Bari+Sobhabazar+Rajbari+Kolkata',
+  receptionMapUrl: 'https://maps.app.goo.gl/1Vcw5aCKiE7yZUBN9',
   weddingMapUrl: 'https://www.google.com/maps/search/?api=1&query=Ashirwaad+Banquet+Calcutta+Boating+and+Resorts+Kolkata',
   countdownTarget: '2027-01-31T19:00:00+05:30',
   meta: {
@@ -156,9 +160,9 @@ export const invite = {
     {
       uid: 'reception-20270131-kiran-sankalita@gaatchhora',
       summary: 'Wedding Reception — Kiran & Sankalita (কিরন ও সংকলিতার বউভাত)',
-      description: 'Wedding Reception of Kiran Karar & Sankalita Chakraborty. Directions: https://www.google.com/maps/search/?api=1&query=Gopinath+Bari+Sobhabazar+Rajbari+Kolkata',
+      description: 'Wedding Reception of Kiran Karar & Sankalita Chakraborty. Directions: https://maps.app.goo.gl/1Vcw5aCKiE7yZUBN9',
       location: 'Gopinath Bari, Sobhabazar Rajbari, Kolkata',
-      url: 'https://www.google.com/maps/search/?api=1&query=Gopinath+Bari+Sobhabazar+Rajbari+Kolkata',
+      url: 'https://maps.app.goo.gl/1Vcw5aCKiE7yZUBN9',
       start: '2027-01-31T13:30:00Z',
       end: '2027-01-31T17:30:00Z',
     },
@@ -308,13 +312,12 @@ export const invite = {
       salutation: 'মহাশয় / মহাশয়া,',
       guestSalutation: 'প্রিয় {name},',
       paragraphs: [
-        'প্রজাপতির আশীর্বাদে আমাদের পুত্র কল্যাণীয় কিরন কারারের শুভ পরিণয় সম্পন্ন হতে চলেছে গড়িয়া, কলকাতা - ৮৪ নিবাসী শ্রী দীপঙ্কর চক্রবর্তী ও শ্রীমতী জয়ন্তী চক্রবর্তীর কন্যা কল্যাণীয়া সংকলিতা চক্রবর্তী (দিয়া)-র সঙ্গে।',
-        'আগামী ২৯শে জানুয়ারি ২০২৭, শুক্রবার শুভ বিবাহ সম্পন্ন হবে। সেই উপলক্ষে ৩১শে জানুয়ারি ২০২৭, রবিবার, সন্ধ্যা ৭টা থেকে “গোপীনাথ বাড়ি” — শোভাবাজার রাজবাড়ি, কলকাতা প্রাঙ্গণে নবদম্পতির শুভ বউভাত ও প্রীতিভোজের আয়োজন করা হয়েছে।',
-        'উক্ত প্রীতিভোজে আপনি সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করলে আমরা বিশেষভাবে আনন্দিত ও বাধিত হব।',
-        'পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।',
+        'দুই পরিবারের জীবনে এক শুভ ও আনন্দময় অধ্যায়ের সূচনা হতে চলেছে। আমাদের প্রিয় সন্তান কিরন কারার ও সংকলিতা চক্রবর্তী (দিয়া)-র পবিত্র পরিণয় উপলক্ষে, আপনাদের স্নেহ, আশীর্বাদ ও শুভকামনা একান্তভাবে কামনা করি।',
+        'আপনাদের উপস্থিতি ও আশীর্বাদ নবদম্পতির নবজীবনের পথচলাকে স্নিগ্ধ, সুন্দর ও মঙ্গলময় করে তুলবে।',
+        'আমাদের এই আনন্দোৎসবে সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করবেন, এই আমাদের আন্তরিক প্রার্থনা।',
       ],
-      closing: 'বিনীত',
-      signers: ['শ্রীমতী মনোতৃষা কারার ও কারার পরিবার'],
+      closing: 'বিনীত,',
+      signers: ['কারার পরিবার ও চক্রবর্তী পরিবার'],
       requestLabel: '',
       requestFrom: '',
     },
@@ -335,7 +338,7 @@ export const invite = {
           time: 'সন্ধ্যা ৭টা থেকে',
           venueLabel: 'স্থান',
           venue: '“গোপীনাথ বাড়ি” — শোভাবাজার রাজবাড়ি, কলকাতা',
-          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gopinath+Bari+Sobhabazar+Rajbari+Kolkata',
+          mapUrl: 'https://maps.app.goo.gl/1Vcw5aCKiE7yZUBN9',
         },
       ],
       mapButton: 'ম্যাপে দেখুন',
@@ -366,6 +369,9 @@ export const invite = {
       prevEvent: 'আগের অনুষ্ঠান',
       nextEvent: 'পরের অনুষ্ঠান',
       readMore: 'ট্যাপ করুন, বাকিটা দেখুন',
+      back: 'পিছনে যান',
+      forward: 'এগিয়ে যান',
+      navLabel: 'পিছনে ও সামনে',
     },
     music: {
       play: 'সংগীত বাজান',
@@ -517,13 +523,12 @@ export const invite = {
       salutation: 'Dear Guest,',
       guestSalutation: 'Dear {name},',
       paragraphs: [
-        'With the blessings of the Almighty, we joyfully invite you to celebrate the Wedding Reception of our son Kiran Karar and Sankalita Chakraborty (Diya), daughter of Mr. Dipankar Chakraborty and Mrs. Jayanti Chakraborty of Garia, Kolkata - 84.',
-        'The wedding takes place on Friday, 29th January 2027. Please join us on Sunday, 31st January 2027, from 7:00 PM onwards at “Gopinath Bari” - Sobhabazar Rajbari, Kolkata, to bless the newlyweds and share an evening of warmth and celebration.',
-        'Your gracious presence with family will make this occasion truly memorable for us.',
-        'Kindly treat this invitation as our personal call.',
+        'A beautiful and joyous new chapter is about to unfold in the lives of our two families. As our beloved children, Kiran Karar and Sankalita Chakraborty (Diya), embark on the sacred journey of matrimony, we humbly seek your love, blessings and good wishes.',
+        'Your presence and blessings will add warmth and grace to the newlyweds’ journey as they begin a beautiful new chapter together.',
+        'We sincerely request you to grace this joyous celebration with your family and bless the couple as they begin their life together.',
       ],
-      closing: 'Warm regards,',
-      signers: ['Mrs. Manotrisha Karar & Karar Family'],
+      closing: 'With warm regards,',
+      signers: ['Karar Family & Chakraborty Family'],
       requestLabel: '',
       requestFrom: '',
     },
@@ -544,7 +549,7 @@ export const invite = {
           time: '7:00 PM onwards',
           venueLabel: 'Venue',
           venue: '“Gopinath Bari” - Sobhabazar Rajbari, Kolkata',
-          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gopinath+Bari+Sobhabazar+Rajbari+Kolkata',
+          mapUrl: 'https://maps.app.goo.gl/1Vcw5aCKiE7yZUBN9',
         },
       ],
       mapButton: 'View on map',
@@ -575,6 +580,9 @@ export const invite = {
       prevEvent: 'Previous ceremony',
       nextEvent: 'Next ceremony',
       readMore: 'Tap to read on',
+      back: 'Go back',
+      forward: 'Go forward',
+      navLabel: 'Back and forward',
     },
     music: {
       play: 'Play music',

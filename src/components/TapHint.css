@@ -119,3 +119,22 @@ html[lang='en'] .tap-hint {
     padding: 9px 22px 9px 12px;
   }
 }
+
+/* the pill sits between the ‹ › corner arrows (SideNav): a long line wraps
+   to two balanced lines rather than running under an arrow */
+.tap-hint-dock .tap-hint {
+  max-width: calc(100vw - 2 * (12px + 42px + 8px));
+  white-space: normal;
+  border-radius: 26px;
+}
+
+.tap-hint-dock .tap-hint-text {
+  text-wrap: balance;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .tap-hint-dock .tap-hint {
+    max-width: calc(100vw - 2 * (3vw + 48px + 16px));
+  }
+}

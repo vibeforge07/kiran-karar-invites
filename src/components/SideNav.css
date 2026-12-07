@@ -1,0 +1,66 @@
+/* ‹ › in the bottom corners, on the same line as the tap hint */
+.side-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 14px));
+  z-index: 41;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  pointer-events: none;
+}
+
+.side-arrow {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #4e0a0e;
+  background: linear-gradient(180deg, #f6de9c, #d9b062);
+  border: 1.5px solid rgba(255, 241, 196, 0.75);
+  box-shadow: 0 6px 16px -6px rgba(20, 0, 2, 0.6);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale 0.15s ease,
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+
+.side-arrow svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.side-arrow:active:not(:disabled) {
+  scale: 0.9;
+}
+
+.side-arrow.is-off {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .side-arrow:hover:not(:disabled) {
+    scale: 1.08;
+  }
+}
+
+@media (min-width: 1024px) {
+  .side-nav {
+    bottom: 26px;
+    padding: 0 3vw;
+  }
+  .side-arrow {
+    width: 48px;
+    height: 48px;
+  }
+}

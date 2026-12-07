@@ -1,7 +1,8 @@
 .pj {
   position: fixed;
   right: 14px;
-  bottom: max(18px, 3svh);
+  /* above the › corner arrow */
+  bottom: calc(max(20px, calc(env(safe-area-inset-bottom) + 14px)) + 54px);
   z-index: 35;
   pointer-events: none;
 }
@@ -45,7 +46,8 @@
   .pj {
     right: auto;
     left: 3vw;
-    bottom: 5svh;
+    /* above the ‹ corner arrow */
+    bottom: 92px;
   }
   .pj-btn {
     width: 84px;

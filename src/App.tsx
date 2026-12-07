@@ -17,6 +17,7 @@ import { MusicPlayer } from './components/MusicPlayer';
 import { LangToggle } from './components/LangToggle';
 import { LangGate } from './components/LangGate';
 import { TapHint } from './components/TapHint';
+import { SideNav } from './components/SideNav';
 import { useIsDesktop } from './components/Img';
 import { LangProvider } from './lib/lang';
 import { DeckProvider, Page } from './lib/deck';
@@ -48,6 +49,7 @@ export function App() {
           <Petals />
           <Prajapati />
           <TapHint />
+          <SideNav />
           <div className="paper-grain" aria-hidden="true" />
           <main className="deck">
             {/* remounted on the pick so its drop-in animation plays in front of the guest */}

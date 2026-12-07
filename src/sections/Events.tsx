@@ -4,8 +4,6 @@ import { invite } from '../content/invite';
 import { Img } from '../components/Img';
 import { PinnedScene, useSceneProgress, useWindow, InkTitle, Flourish } from '../components/Scene';
 import { toBnDigits } from '../lib/bn';
-import { useDeck, useSectionActive } from '../lib/deck';
-import { shower } from '../components/Petals';
 import { useLang } from '../lib/lang';
 import './Events.css';
 
@@ -24,39 +22,19 @@ function rest(s: number, n: number): number {
   return i + f * f * (3 - 2 * f);
 }
 
-/** ‹ and ›: small round arrows either side of the count. */
-function Arrow({ dir, label, disabled, onGo }: { dir: -1 | 1; label: string; disabled: boolean; onGo: (el: HTMLElement) => void }) {
-  return (
-    <button
-      type="button"
-      className={`ev-arrow ev-arrow-${dir < 0 ? 'prev' : 'next'}`}
-      aria-label={label}
-      disabled={disabled}
-      data-stay=""
-      onClick={(e) => onGo(e.currentTarget)}
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d={dir < 0 ? 'M14.5 5.5 8 12l6.5 6.5' : 'M9.5 5.5 16 12l-6.5 6.5'} />
-      </svg>
-    </button>
-  );
-}
-
 /**
  * অনুষ্ঠান as a painted pata scroll: a tap rolls the two rollers apart, and
- * each tap after that brings the next ceremony. The arrows go back and forth.
+ * each tap after that brings the next ceremony. The corner arrows (SideNav) go
+ * back and forth; the count shows where the guest is.
  */
 export function Events() {
   const { lang } = useLang();
   const t = invite[lang].events;
-  const taps = invite[lang].taps;
   const n = t.items.length;
   const ref = useRef<HTMLElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
   const p = useSceneProgress();
-  const deck = useDeck();
-  const onScreen = useSectionActive();
   const dist = useMotionValue(0);
   const [active, setActive] = useState(0);
 
@@ -83,7 +61,6 @@ export function Events() {
   const clip = useTransform(roll, (r) => `inset(0 ${50 * (1 - r)}% 0 ${50 * (1 - r)}%)`);
   const trackX = useTransform([slide, dist], ([s, d]: number[]) => (n < 2 ? 0 : (-rest(s, n) / (n - 1)) * d));
   const countIn = useTransform(p, [0.18, 0.24], [0, 1]);
-  const navEvents = useTransform(countIn, (v) => (v > 0.5 ? 'auto' : 'none'));
 
   useMotionValueEvent(slide, 'change', (v) => {
     if (n < 2) return;
@@ -92,14 +69,6 @@ export function Events() {
   });
 
   const fmtCount = (num: number) => (lang === 'bn' ? toBnDigits(num) : String(num));
-
-  // deck step 1 is the first ceremony, step n the last (lib/deck.tsx)
-  const here = onScreen ? deck.step : 0;
-  const go = (dir: -1 | 1) => (el: HTMLElement) => {
-    const r = el.getBoundingClientRect();
-    shower(r.left + r.width / 2, r.top + r.height / 2, 16, 0.8);
-    deck.goStep(here + dir);
-  };
 
   return (
     <PinnedScene id="events" className="ev" sceneRef={ref}>
@@ -137,12 +106,10 @@ export function Events() {
       </div>
 
       {n > 1 && (
-        <motion.div className="ev-nav" style={{ opacity: countIn, pointerEvents: navEvents }}>
-          <Arrow dir={-1} label={taps.prevEvent} disabled={here <= 1} onGo={go(-1)} />
+        <motion.div className="ev-nav" style={{ opacity: countIn }}>
           <p className="ev-count" aria-live="polite">
             <span>{fmtCount(active + 1)}</span> / {fmtCount(n)}
           </p>
-          <Arrow dir={1} label={taps.nextEvent} disabled={here < 1 || here >= n} onGo={go(1)} />
         </motion.div>
       )}
     </PinnedScene>

@@ -139,12 +139,12 @@ export const invite = {
   countdownTarget: '2027-01-31T19:00:00+05:30',
   meta: {
     bn: {
-      title: 'শুভ বউভাত | কিরন ও সংকলিতা',
-      description: 'শুভ বউভাত ও প্রীতিভোজ — কিরন কারার ও সংকলিতা চক্রবর্তী। রবিবার, ৩১শে জানুয়ারি ২০২৭, গোপীনাথ বাড়ি, শোভাবাজার রাজবাড়ি, কলকাতা।',
+      title: 'শুভ বিবাহ | কিরন ও সংকলিতা',
+      description: 'শুভ বিবাহ: কিরন কারার ও সংকলিতা চক্রবর্তী। শুক্রবার, ২৯শে জানুয়ারি ২০২৭, রাত ৮টা থেকে, আশীর্বাদ ব্যাঙ্কোয়েট, ক্যালকাটা বোটিং অ্যান্ড রিসর্টস, কলকাতা।',
     },
     en: {
-      title: 'Wedding Reception | Kiran & Sankalita',
-      description: 'Wedding Reception of Kiran Karar & Sankalita Chakraborty — Sunday, 31 January 2027 at Gopinath Bari, Sobhabazar Rajbari, Kolkata.',
+      title: 'Wedding Celebration | Kiran & Sankalita',
+      description: 'The wedding of Kiran Karar & Sankalita Chakraborty: Friday, 29 January 2027, 8 PM onwards, at Ashirwaad Banquet, Calcutta Boating & Resorts, Kolkata.',
     },
   },
   ics: [

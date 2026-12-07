@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { invite } from '../content/invite';
-import { PLAN, leftBelow, useDeck } from '../lib/deck';
+import { PLAN, isGated, leftBelow, useDeck } from '../lib/deck';
 import { useLang } from '../lib/lang';
 import './TapHint.css';
 
@@ -40,7 +40,8 @@ export function TapHint() {
   }, [plan.id, d.step, d.busy]);
   const readOn = atEnd && more && plan.id !== 'footer';
   const text = !d.started ? null : readOn ? invite[lang].taps.readMore : lineFor(lang, plan.id, d.step, atEnd);
-  const show = !!text && !d.busy;
+  // a gated step (the bride's door) shows its hint beside its own control
+  const show = !!text && !d.busy && !isGated(d.index, d.step);
   const key = `${plan.id}-${d.step}-${readOn ? 'more' : 'go'}-${lang}`;
 
   return (

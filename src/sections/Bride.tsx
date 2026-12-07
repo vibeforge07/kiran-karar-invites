@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useAnimationControls, useTransform } from 'motion/react';
 import { invite } from '../content/invite';
 import { Img } from '../components/Img';
@@ -8,6 +8,7 @@ import { visit } from '../components/Prajapati';
 import { shower } from '../components/Petals';
 import { splitTitle, useNameSpot } from '../components/nameSpot';
 import { useLang } from '../lib/lang';
+import { useDeck, useSectionActive } from '../lib/deck';
 import './Bride.css';
 
 /** Old teal Kolkata door leaf, drawn until `door-left` / `door-right` art exists. */
@@ -21,14 +22,24 @@ function DoorLeaf({ side }: { side: 'l' | 'r' }) {
   );
 }
 
-/** The brass knocker swings when it is tapped; the tap itself opens the doors (lib/deck.tsx). */
+/**
+ * The brass knocker: the only way through the bride's door. A knock swings it
+ * and opens the doors (lib/deck.tsx, gate); a tap anywhere else swings it too,
+ * so the guest sees what to knock.
+ */
 function Knocker({ label }: { label: string }) {
   const [hits, setHits] = useState(0);
+  useEffect(() => {
+    const nudge = () => setHits((h) => h + 1);
+    window.addEventListener('gaatchhora:nudge', nudge);
+    return () => window.removeEventListener('gaatchhora:nudge', nudge);
+  }, []);
   return (
     <motion.button
       type="button"
       className="br-knocker"
       aria-label={label}
+      data-go=""
       onClick={() => setHits((h) => h + 1)}
       key={hits}
       initial={{ rotate: hits ? -28 : 0 }}
@@ -95,6 +106,17 @@ export function Bride() {
   const lineOpacity = useTransform(p, [0.72, 0.82], [0, 1]);
   const lineY = useTransform(p, [0.72, 0.82], [16, 0]);
   const cueOpacity = useTransform(p, [0, 0.06], [1, 0]);
+  const deck = useDeck();
+  const onScreen = useSectionActive();
+  const waiting = onScreen && deck.step === 0 && !deck.busy;
+  const knockHint = invite[lang].taps.bride[0];
+  // a stray tap shakes the hint under the knocker
+  const hintShake = useAnimationControls();
+  useEffect(() => {
+    const nudge = () => hintShake.start({ x: [0, -7, 6, -4, 2, 0], transition: { duration: 0.5 } });
+    window.addEventListener('gaatchhora:nudge', nudge);
+    return () => window.removeEventListener('gaatchhora:nudge', nudge);
+  }, [hintShake]);
 
   // the prajapati comes to bless her
   const bless = () => {
@@ -180,7 +202,26 @@ export function Bride() {
       </div>
 
       <motion.div className="br-knock" style={{ opacity: cueOpacity }}>
+        <span className={`br-knock-ring ${waiting ? 'is-on' : ''}`} aria-hidden="true" />
         <Knocker label={t.knockerLabel} />
+        <motion.button
+          type="button"
+          className={`tap-hint br-knock-hint ${waiting ? 'is-on' : ''}`}
+          data-go=""
+          animate={hintShake}
+          aria-label={knockHint}
+          tabIndex={waiting ? 0 : -1}
+        >
+          <span className="tap-hint-finger br-knock-finger" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9.2 11.4V5.6a1.6 1.6 0 0 1 3.2 0v5.1l.1-1.1a1.5 1.5 0 0 1 3 .2v1.2a1.5 1.5 0 0 1 3 .2v.8a1.4 1.4 0 0 1 2.8.2v3.8c0 3.4-2.4 6-5.8 6h-1.2c-1.9 0-3.4-.8-4.5-2.3l-3.3-4.6a1.5 1.5 0 0 1 2.3-1.9l.4.4Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span className="tap-hint-text">{knockHint}</span>
+        </motion.button>
       </motion.div>
     </PinnedScene>
   );

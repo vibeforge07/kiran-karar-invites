@@ -36,7 +36,6 @@ export function Opening() {
   const blessingBg = useTransform(p, [0.2, 0.4], ['rgba(255, 248, 231, 0.78)', 'rgba(255, 248, 231, 0)']);
   const blessingBorder = useTransform(p, [0.2, 0.4], ['rgba(184, 138, 44, 0.35)', 'rgba(184, 138, 44, 0)']);
   const nameColor = useTransform(p, [0.3, 0.5], ['#6E0F14', '#E9C982']);
-  const dateColor = useTransform(p, [0.3, 0.5], ['#5B3A2C', '#FFF1D6']);
   const guestColor = useTransform(p, [0.3, 0.5], ['#B3121B', '#FFF1D6']);
   // the decorations leave as the sindoor spreads: toran and malas up, flowers down
   const hangY = useTransform(p, [0.04, 0.34], ['0%', '-115%'], { ease: (v) => v * v });
@@ -209,7 +208,6 @@ export function Opening() {
             transition={{ duration: 0.9, ease: EASE, delay: 1.6 }}
           >
             <motion.h1 style={{ color: nameColor }}>{t.names}</motion.h1>
-            <motion.p style={{ color: dateColor }}>{t.date}</motion.p>
           </motion.div>
         </div>
 

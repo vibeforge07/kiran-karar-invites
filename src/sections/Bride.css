@@ -245,6 +245,56 @@
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
+/* a soft gold ring breathing round the knocker while the door waits */
+.br-knock-ring {
+  position: absolute;
+  left: 50%;
+  top: 38px;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  border-radius: 50%;
+  border: 2px solid rgba(242, 213, 143, 0.9);
+  box-shadow: 0 0 18px rgba(242, 213, 143, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.br-knock-ring.is-on {
+  animation: br-knock-breathe 1.8s ease-out infinite;
+}
+
+@keyframes br-knock-breathe {
+  0% {
+    opacity: 0.95;
+    scale: 0.8;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+
+/* the hint sits right under the knocker, so the guest knocks, not the screen */
+.br-knock-hint {
+  margin-top: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+  font-family: var(--font-bangla);
+}
+
+.br-knock-hint.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.br-knock-finger svg {
+  rotate: 0deg;
+}
+
 .br-knocker {
   width: 58px;
   height: 78px;

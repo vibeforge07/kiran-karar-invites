@@ -36,12 +36,14 @@ export interface SectionPlan {
   durations: number[];
   /** played on arrival (by the tap that brought the section in): seconds to reach stops[0] */
   intro?: number;
+  /** steps that only a control marked [data-go] plays (the bride's door knocker); other taps just throw flowers */
+  gate?: number[];
 }
 
 export const PLAN: SectionPlan[] = [
   // the cover plays by itself after the language pick: drop-in, then the sindoor fills the screen
   { id: 'top', stops: [0.62], durations: [] },
-  { id: 'bride', stops: [0, 0.86], durations: [3.3] },
+  { id: 'bride', stops: [0, 0.86], durations: [3.3], gate: [0] },
   { id: 'groom', stops: [0, 0.84], durations: [3.1] },
   { id: 'story', stops: [0, 0.51, 0.67, 0.84], durations: [2.6, 1.3, 1.3] },
   { id: 'families', stops: [0.2, 0.5, 0.7, 1], durations: [2.6, 1.1, 1.4], intro: 1.7 },
@@ -52,6 +54,11 @@ export const PLAN: SectionPlan[] = [
 ];
 
 const SLIDE = 0.85;
+
+/** The step on screen waits for its own control, not for any tap. */
+export function isGated(index: number, step: number): boolean {
+  return !!PLAN[index]?.gate?.includes(step);
+}
 /** after the pick: the cover's own drop-in (Opening.tsx), then the sindoor fills the screen */
 const COVER_DROP = 2.3;
 const COVER_FILL = 2.2;
@@ -277,6 +284,13 @@ export function DeckProvider({ children }: { children: ReactNode }) {
       const el = e.target as Element | null;
       if (el?.closest?.(STAY)) return;
       const keyboard = e.detail === 0 && e.clientX === 0 && e.clientY === 0;
+      const s = live.current;
+      if (s.started && !s.busy && isGated(s.index, s.step) && !el?.closest?.('[data-go]')) {
+        // not the knocker: flowers, and the knocker asks to be used
+        shower(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 14, 0.8);
+        window.dispatchEvent(new CustomEvent('gaatchhora:nudge'));
+        return;
+      }
       next(keyboard ? { x: window.innerWidth / 2, y: window.innerHeight * 0.6 } : { x: e.clientX, y: e.clientY });
     };
     const onKey = (e: KeyboardEvent) => {

@@ -89,6 +89,8 @@ interface Deck extends DeckState {
   prev: () => void;
   /** play a section (the current one) to one of its stops */
   goStep: (step: number) => void;
+  /** jump straight to a page (the menu): it plays from its start, as on arrival */
+  goTo: (index: number) => void;
 }
 
 const DeckCtx = createContext<Deck | null>(null);
@@ -131,6 +133,7 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   const timer = useRef(0);
   /** the cover's fill, waiting for its drop-in to finish */
   const coverFill = useRef<(() => void) | null>(null);
+  const coverWait = useRef(0);
 
   const set = (s: Partial<DeckState>) => {
     live.current = { ...live.current, ...s };
@@ -155,19 +158,22 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   );
 
   const turnTo = useCallback(
-    (index: number, dir: 1 | -1) => {
+    (index: number, dir: 1 | -1, fromStart = dir > 0) => {
       const plan = PLAN[index];
       if (!plan) return;
       running.current?.stop();
       running.current = null;
       window.clearTimeout(timer.current);
       const mv = progress(plan.id);
-      if (dir > 0) {
+      if (fromStart) {
         mv.set(0);
         document.querySelector(`[data-page="${plan.id}"]`)?.scrollTo(0, 0);
         set({ index, step: 0, busy: true, dir });
         if (plan.intro && plan.stops[0] > 0) {
           play(plan.id, plan.stops[0], plan.intro, SLIDE * 0.55);
+        } else if (plan.stops[0] > 0) {
+          // a page whose first stop is not its start (the cover's red fill) plays to it
+          play(plan.id, plan.stops[0], 1.4, SLIDE * 0.55);
         } else if (plan.intro) {
           // nothing on the timeline to play: the section animates itself on arrival
           timer.current = window.setTimeout(() => set({ busy: false }), (SLIDE * 0.55 + plan.intro) * 1000);
@@ -250,7 +256,6 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   // the guest picked a language: the cover drops in, then the red fills the
   // screen by itself with a rain of flowers; the next tap turns the page
   useEffect(() => {
-    let wait = 0;
     const go = () => {
       set({ started: true, busy: true });
       const mv = progress('top');
@@ -264,19 +269,31 @@ export function DeckProvider({ children }: { children: ReactNode }) {
         }
       });
       const fill = () => {
-        window.clearTimeout(wait);
+        window.clearTimeout(coverWait.current);
         coverFill.current = null;
         play('top', PLAN[0].stops[0], COVER_FILL);
       };
       coverFill.current = fill;
-      wait = window.setTimeout(fill, COVER_DROP * 1000);
+      coverWait.current = window.setTimeout(fill, COVER_DROP * 1000);
     };
     window.addEventListener('gaatchhora:start', go);
     return () => {
       window.removeEventListener('gaatchhora:start', go);
-      window.clearTimeout(wait);
+      window.clearTimeout(coverWait.current);
     };
   }, [play, progress]);
+
+  const goTo = useCallback(
+    (index: number) => {
+      const s = live.current;
+      if (!s.started || !PLAN[index] || index === s.index) return;
+      // leaving the cover before its fill: the fill never comes back to play over another page
+      window.clearTimeout(coverWait.current);
+      coverFill.current = null;
+      turnTo(index, index > s.index ? 1 : -1, true);
+    },
+    [turnTo],
+  );
 
   // any tap on the card moves it on; arrows and keys on a computer too
   useEffect(() => {
@@ -312,8 +329,8 @@ export function DeckProvider({ children }: { children: ReactNode }) {
   }, [next, prev]);
 
   const deck = useMemo<Deck>(
-    () => ({ ...state, progress, next, prev, goStep }),
-    [state, progress, next, prev, goStep],
+    () => ({ ...state, progress, next, prev, goStep, goTo }),
+    [state, progress, next, prev, goStep, goTo],
   );
   return <DeckCtx.Provider value={deck}>{children}</DeckCtx.Provider>;
 }

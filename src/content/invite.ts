@@ -131,6 +131,13 @@ export interface LocalizedInvite {
     play: string;
     pause: string;
   };
+  /** the ☰ menu: every page by name, to jump straight to it */
+  menu: {
+    open: string;
+    close: string;
+    title: string;
+    pages: Record<'top' | 'bride' | 'groom' | 'story' | 'families' | 'events' | 'letter' | 'schedule' | 'footer', string>;
+  };
 }
 
 export const invite = {
@@ -377,6 +384,22 @@ export const invite = {
       play: 'সংগীত বাজান',
       pause: 'সংগীত থামান',
     },
+    menu: {
+      open: 'সব পাতা দেখুন',
+      close: 'বন্ধ করুন',
+      title: 'সূচিপত্র',
+      pages: {
+        top: 'শুভ বিবাহ',
+        bride: 'কনে',
+        groom: 'বর',
+        story: 'গাঁটছড়া',
+        families: 'দুই বাড়ি',
+        events: 'অনুষ্ঠান',
+        letter: 'নিমন্ত্রণপত্র',
+        schedule: 'দিনক্ষণ',
+        footer: 'আসবেন কিন্তু',
+      },
+    },
   } satisfies LocalizedInvite,
   en: {
     couple: {
@@ -587,6 +610,22 @@ export const invite = {
     music: {
       play: 'Play music',
       pause: 'Pause music',
+    },
+    menu: {
+      open: 'See all pages',
+      close: 'Close',
+      title: 'Contents',
+      pages: {
+        top: 'Wedding Celebration',
+        bride: 'The Bride',
+        groom: 'The Groom',
+        story: 'Gaatchhora',
+        families: 'Two Families',
+        events: 'Ceremonies',
+        letter: 'Invitation',
+        schedule: 'Programme',
+        footer: 'See You There',
+      },
     },
   } satisfies LocalizedInvite,
 } as const;

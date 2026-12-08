@@ -15,6 +15,7 @@ import { Prajapati } from './components/Prajapati';
 import { PaintDefs } from './components/Scene';
 import { MusicPlayer } from './components/MusicPlayer';
 import { LangToggle } from './components/LangToggle';
+import { PageMenu } from './components/PageMenu';
 import { LangGate } from './components/LangGate';
 import { TapHint } from './components/TapHint';
 import { SideNav } from './components/SideNav';
@@ -43,6 +44,7 @@ export function App() {
         <MotionConfig reducedMotion="user">
           <PaintDefs />
           <LangGate open={!started} onPick={begin} />
+          <PageMenu />
           <LangToggle />
           <MusicPlayer />
           {desktop && <FootprintsProgress />}

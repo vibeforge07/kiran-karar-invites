@@ -1,0 +1,190 @@
+/* ☰ in the top-left corner, the same ivory pill as the language and music buttons */
+.pm-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  z-index: 47;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 248, 231, 0.95);
+  border: 1.5px solid rgba(184, 138, 44, 0.45);
+  box-shadow:
+    0 4px 16px rgba(110, 15, 20, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 0 10px rgba(233, 168, 0, 0.12);
+  color: var(--maroon);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.2s ease;
+}
+
+.pm-btn:active {
+  scale: 0.92;
+}
+
+.pm-bars {
+  position: relative;
+  width: 18px;
+  height: 14px;
+}
+
+.pm-bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    translate 0.3s ease,
+    rotate 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.pm-bars span:nth-child(1) {
+  top: 0;
+}
+
+.pm-bars span:nth-child(2) {
+  top: 6px;
+  width: 70%;
+}
+
+.pm-bars span:nth-child(3) {
+  top: 12px;
+}
+
+/* open: the bars fold into an × */
+.pm-btn.is-open .pm-bars span:nth-child(1) {
+  translate: 0 6px;
+  rotate: 45deg;
+}
+
+.pm-btn.is-open .pm-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.pm-btn.is-open .pm-bars span:nth-child(3) {
+  translate: 0 -6px;
+  rotate: -45deg;
+}
+
+.pm-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(40, 2, 6, 0.5);
+}
+
+/* a sheet of the card's own paper, gold-edged, sliding in from the left */
+.pm-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 46;
+  width: min(320px, 84vw);
+  display: flex;
+  flex-direction: column;
+  padding: calc(max(16px, env(safe-area-inset-top)) + 64px) 0 max(20px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse 120% 60% at 0% 0%, rgba(242, 213, 143, 0.28), transparent 60%),
+    linear-gradient(180deg, #fff8e7 0%, #fbeed2 100%);
+  border-right: 2px solid rgba(201, 162, 74, 0.7);
+  box-shadow: 12px 0 40px -12px rgba(40, 2, 6, 0.6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pm-head {
+  padding: 0 26px 10px;
+}
+
+.pm-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--sindoor);
+}
+
+.pm-rule {
+  display: block;
+  margin-top: 10px;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a24a, rgba(201, 162, 74, 0));
+}
+
+.pm-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.pm-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 26px;
+  text-align: left;
+  font-family: var(--font-bangla);
+  font-size: 19px;
+  color: var(--ink, #3b1a12);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.pm-item:hover,
+.pm-item:focus-visible {
+  background: rgba(201, 162, 74, 0.14);
+  outline: none;
+}
+
+.pm-num {
+  min-width: 22px;
+  font-size: 15px;
+  color: #b88a2c;
+}
+
+/* the page on screen: a sindoor bar and its name in red */
+.pm-on {
+  color: var(--sindoor);
+  font-weight: 600;
+}
+
+.pm-on::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--sindoor);
+}
+
+html[lang='en'] .pm-item {
+  font-family: var(--font-en-body);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .pm-btn {
+    top: 24px;
+    left: 24px;
+    width: 46px;
+    height: 46px;
+  }
+  .pm-panel {
+    width: 340px;
+    padding-top: 96px;
+  }
+}

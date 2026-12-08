@@ -140,11 +140,11 @@ export const invite = {
   meta: {
     bn: {
       title: 'শুভ বিবাহ | কিরন ও সংকলিতা',
-      description: 'শুভ বিবাহ: কিরন কারার ও সংকলিতা চক্রবর্তী। শুক্রবার, ২৯শে জানুয়ারি ২০২৭, রাত ৮টা থেকে, আশীর্বাদ ব্যাঙ্কোয়েট, ক্যালকাটা বোটিং অ্যান্ড রিসর্টস, কলকাতা।',
+      description: 'শুভ বিবাহ: কিরন কারার ও সংকলিতা চক্রবর্তী। শুক্রবার, ২৯শে জানুয়ারি ২০২৭, রাত ৮টা থেকে।',
     },
     en: {
       title: 'Wedding Celebration | Kiran & Sankalita',
-      description: 'The wedding of Kiran Karar & Sankalita Chakraborty: Friday, 29 January 2027, 8 PM onwards, at Ashirwaad Banquet, Calcutta Boating & Resorts, Kolkata.',
+      description: 'The wedding of Kiran Karar & Sankalita Chakraborty: Friday, 29 January 2027, 8 PM onwards.',
     },
   },
   ics: [
@@ -159,7 +159,7 @@ export const invite = {
     },
     {
       uid: 'reception-20270131-kiran-sankalita@gaatchhora',
-      summary: 'Wedding Reception — Kiran & Sankalita (কিরন ও সংকলিতার বউভাত)',
+      summary: 'Wedding Reception — Kiran & Sankalita (কিরন ও সংকলিতার বৌভাত)',
       description: 'Wedding Reception of Kiran Karar & Sankalita Chakraborty. Directions: https://maps.app.goo.gl/1Vcw5aCKiE7yZUBN9',
       location: 'Gopinath Bari, Sobhabazar Rajbari, Kolkata',
       url: 'https://maps.app.goo.gl/1Vcw5aCKiE7yZUBN9',
@@ -279,7 +279,7 @@ export const invite = {
         {
           id: 'bouboron',
           image: 'event-bouboron',
-          name: 'বউবরণ',
+          name: 'বধুবরন',
           day: 'শনিবার, ৩০শে জানুয়ারি ২০২৭',
           time: 'দুপুর ১২টা',
         },
@@ -300,7 +300,7 @@ export const invite = {
         {
           id: 'bouvat',
           image: 'event-boubhat',
-          name: 'বউভাত',
+          name: 'বৌভাত',
           day: 'রবিবার, ৩১শে জানুয়ারি ২০২৭',
           time: 'সন্ধ্যা ৭টা থেকে',
         },
@@ -333,7 +333,7 @@ export const invite = {
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ashirwaad+Banquet+Calcutta+Boating+and+Resorts+Kolkata',
         },
         {
-          title: 'প্রীতিভোজ (বউভাত)',
+          title: 'প্রীতিভোজ (বৌভাত)',
           date: 'রবিবার, ৩১শে জানুয়ারি ২০২৭',
           time: 'সন্ধ্যা ৭টা থেকে',
           venueLabel: 'স্থান',
@@ -348,8 +348,8 @@ export const invite = {
         minutes: 'মিনিট',
         seconds: 'সেকেন্ড',
       },
-      countdownToday: 'আজ শুভ বউভাত!',
-      countdownDone: 'শুভ বউভাত সম্পন্ন',
+      countdownToday: 'আজ শুভ বৌভাত!',
+      countdownDone: 'শুভ বৌভাত সম্পন্ন',
       calendarButton: 'ক্যালেন্ডারে রাখুন',
     },
     footer: {
@@ -490,7 +490,7 @@ export const invite = {
         {
           id: 'bouboron',
           image: 'event-bouboron',
-          name: 'Bou Boron',
+          name: 'Bodhu Boron',
           day: 'Saturday, 30 January 2027',
           time: '12:00 PM',
         },

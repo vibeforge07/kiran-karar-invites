@@ -121,7 +121,7 @@ Title: `অনুষ্ঠান` / line: `পাঁচটা দিন, দু�
 | 2 | `event-mehendi` | `মেহেন্দি` | `শনিবার, ২৫শে অগ্রহায়ণ` / `সন্ধে ৬টা` | Both sitting side by side showing their palms: hers full of mehendi, his with one small design, him looking proud of it. |
 | 3 | `event-gayeholud` | `গায়ে হলুদ` | `রবিবার, ২৬শে অগ্রহায়ণ` / `সকাল ৯টা` | Both on piri, in yellow clothes, laughing as turmeric is smeared on their cheeks by hands coming from the sides. |
 | 4 | `event-biye` | `বিয়ে` | `রবিবার, ২৬শে অগ্রহায়ণ` / `লগ্ন রাত ৮টা ১২ মিনিট` | Subhodrishti: bride lifted on a piri, lowering two paan leaves from her eyes, the groom looking up at her. |
-| 5 | `event-bouvat` | `বউভাত` | `মঙ্গলবার, ২৮শে অগ্রহায়ণ` / `রাত ৮টা থেকে` | Bhaat-kapor: the groom handing the bride a plate of rice and a folded new saree, both smiling. |
+| 5 | `event-bouvat` | `বৌভাত` | `মঙ্গলবার, ২৮শে অগ্রহায়ণ` / `রাত ৮টা থেকে` | Bhaat-kapor: the groom handing the bride a plate of rice and a folded new saree, both smiling. |
 
 **Layout:** phone: one column, each event = picture (4:3) + name + date + time, alternating image side on wider phones. Desktop: 3 on the top row, 2 centred on the bottom row.
 
@@ -170,7 +170,7 @@ Personal greeting: if the URL has `?to=<name>`, replace `মহাশয় / �
 - title: `দিনক্ষণ`
 - `শুভ বিবাহ` : `রবিবার, ২৬শে অগ্রহায়ণ ১৪৩৩` / `লগ্ন রাত ৮টা ১২ মিনিট`
 - `স্থান` : `রজনীগন্ধা ভবন, বেহালা, কলকাতা`
-- `প্রীতিভোজ (বউভাত)` : `মঙ্গলবার, ২৮শে অগ্রহায়ণ ১৪৩৩` / `রাত ৮টা থেকে`
+- `প্রীতিভোজ (বৌভাত)` : `মঙ্গলবার, ২৮শে অগ্রহায়ণ ১৪৩৩` / `রাত ৮টা থেকে`
 - `স্থান` : `মুখোপাধ্যায় বাড়ি, চন্দননগর, হুগলি`
 
 **English view:**
